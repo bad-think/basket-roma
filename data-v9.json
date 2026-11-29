@@ -1,6 +1,6 @@
 {
   "$schema_version": "9.0",
-  "last_updated": "2026-11-29T11:13:50.193705",
+  "last_updated": "2026-11-29T22:37:36.687299",
   "season": "2026-27",
   "config": {
     "season": "2026-27",
@@ -1602,6 +1602,32 @@
       "sources": [
         "config_static"
       ]
+    },
+    {
+      "id": "l35_6",
+      "team_key": "luiss",
+      "competition_id": "b_naz_2526",
+      "phase": "regular",
+      "date": "2027-12-05",
+      "time": "17:00",
+      "home": "Luiss Roma",
+      "away": "Tema Sinergie Faenza",
+      "sh": null,
+      "sa": null,
+      "round": 35
+    },
+    {
+      "id": "v35_9",
+      "team_key": "virtus",
+      "competition_id": "b_naz_2526",
+      "phase": "regular",
+      "date": "2027-12-05",
+      "time": "20:00",
+      "home": "Virtus Roma GVM",
+      "away": "Skills4u Napoli Est",
+      "sh": null,
+      "sa": null,
+      "round": 35
     }
   ],
   "standings": {
