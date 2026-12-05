@@ -1,6 +1,6 @@
 {
   "$schema_version": "9.0",
-  "last_updated": "2026-12-05T11:19:46.823258",
+  "last_updated": "2026-12-05T22:40:14.294245",
   "season": "2026-27",
   "config": {
     "season": "2026-27",
@@ -946,6 +946,19 @@
       "round": 13
     },
     {
+      "id": "l35_6",
+      "team_key": "luiss",
+      "competition_id": "b_naz_2526",
+      "phase": "regular",
+      "date": "2026-12-05",
+      "time": "17:00",
+      "home": "Luiss Roma",
+      "away": "Tema Sinergie Faenza",
+      "sh": null,
+      "sa": null,
+      "round": 13
+    },
+    {
       "id": "v06",
       "team_key": "virtus",
       "competition_id": "b_naz_2526",
@@ -960,6 +973,19 @@
     },
     {
       "id": "v13_2",
+      "team_key": "virtus",
+      "competition_id": "b_naz_2526",
+      "phase": "regular",
+      "date": "2026-12-05",
+      "time": "21:00",
+      "home": "Virtus Roma GVM",
+      "away": "Skills4u Napoli Est",
+      "sh": null,
+      "sa": null,
+      "round": 13
+    },
+    {
+      "id": "v35_9",
       "team_key": "virtus",
       "competition_id": "b_naz_2526",
       "phase": "regular",
@@ -1604,27 +1630,27 @@
       ]
     },
     {
-      "id": "l35_6",
-      "team_key": "luiss",
+      "id": "v35_10",
+      "team_key": "virtus",
       "competition_id": "b_naz_2526",
       "phase": "regular",
-      "date": "2027-12-05",
-      "time": "17:00",
-      "home": "Luiss Roma",
-      "away": "Tema Sinergie Faenza",
+      "date": "2027-12-09",
+      "time": "20:30",
+      "home": "Virtus Roma GVM",
+      "away": "Umana San Giobbe Chiusi",
       "sh": null,
       "sa": null,
       "round": 35
     },
     {
-      "id": "v35_9",
-      "team_key": "virtus",
+      "id": "l35_7",
+      "team_key": "luiss",
       "competition_id": "b_naz_2526",
       "phase": "regular",
-      "date": "2027-12-05",
-      "time": "21:00",
-      "home": "Virtus Roma GVM",
-      "away": "Skills4u Napoli Est",
+      "date": "2027-12-11",
+      "time": "20:00",
+      "home": "Luiss Roma",
+      "away": "Ristopro Fabriano",
       "sh": null,
       "sa": null,
       "round": 35

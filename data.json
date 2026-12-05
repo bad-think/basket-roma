@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-04T23:05:52.726072",
+  "last_updated": "2026-12-05T22:40:09.405895",
   "season": "2026-27",
   "config": {
     "season": "2026-27",
@@ -681,8 +681,8 @@
       "id": "v35_9",
       "team": "virtus",
       "phase": "regular",
-      "round": 35,
-      "date": "2027-12-05",
+      "round": 13,
+      "date": "2026-12-05",
       "time": "21:00",
       "home": "Virtus Roma GVM",
       "away": "Skills4u Napoli Est",
@@ -693,11 +693,35 @@
       "id": "l35_6",
       "team": "luiss",
       "phase": "regular",
-      "round": 35,
-      "date": "2027-12-05",
+      "round": 13,
+      "date": "2026-12-05",
       "time": "17:00",
       "home": "Luiss Roma",
       "away": "Tema Sinergie Faenza",
+      "sh": null,
+      "sa": null
+    },
+    {
+      "id": "v35_10",
+      "team": "virtus",
+      "phase": "regular",
+      "round": 35,
+      "date": "2027-12-09",
+      "time": "20:30",
+      "home": "Virtus Roma GVM",
+      "away": "Umana San Giobbe Chiusi",
+      "sh": null,
+      "sa": null
+    },
+    {
+      "id": "l35_7",
+      "team": "luiss",
+      "phase": "regular",
+      "round": 35,
+      "date": "2027-12-11",
+      "time": "20:00",
+      "home": "Luiss Roma",
+      "away": "Ristopro Fabriano",
       "sh": null,
       "sa": null
     }
