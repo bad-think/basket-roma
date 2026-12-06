@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-05T22:40:09.405895",
+  "last_updated": "2026-12-06T09:46:49.868500",
   "season": "2026-27",
   "config": {
     "season": "2026-27",
@@ -134,8 +134,8 @@
       "time": "21:00",
       "home": "Virtus GVM Roma 1960",
       "away": "PSA Napoli Est",
-      "sh": null,
-      "sa": null
+      "sh": 105,
+      "sa": 76
     },
     {
       "id": "v07",
@@ -338,8 +338,8 @@
       "time": "17:00",
       "home": "Luiss Roma",
       "away": "Tema Sinergie Faenza",
-      "sh": null,
-      "sa": null
+      "sh": 58,
+      "sa": 88
     },
     {
       "id": "l07",
@@ -650,8 +650,8 @@
       "time": "21:00",
       "home": "Virtus Roma GVM",
       "away": "Skills4u Napoli Est",
-      "sh": null,
-      "sa": null
+      "sh": 105,
+      "sa": 76
     },
     {
       "id": "l09_2",
@@ -686,8 +686,8 @@
       "time": "21:00",
       "home": "Virtus Roma GVM",
       "away": "Skills4u Napoli Est",
-      "sh": null,
-      "sa": null
+      "sh": 105,
+      "sa": 76
     },
     {
       "id": "l35_6",
@@ -698,8 +698,8 @@
       "time": "17:00",
       "home": "Luiss Roma",
       "away": "Tema Sinergie Faenza",
-      "sh": null,
-      "sa": null
+      "sh": 58,
+      "sa": 88
     },
     {
       "id": "v35_10",
@@ -729,15 +729,15 @@
   "standings": {
     "virtus": {
       "pos": 1,
-      "pts": 18,
-      "w": 9,
+      "pts": 20,
+      "w": 10,
       "l": 2
     },
     "luiss": {
       "pos": 17,
       "pts": 6,
       "w": 3,
-      "l": 8
+      "l": 9
     }
   }
 }
