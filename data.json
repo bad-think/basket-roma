@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-08T13:47:47.415012",
+  "last_updated": "2026-12-10T06:11:18.566827",
   "season": "2026-27",
   "config": {
     "season": "2026-27",
@@ -146,8 +146,8 @@
       "time": "20:30",
       "home": "Virtus GVM Roma 1960",
       "away": "Umana San Giobbe Chiusi",
-      "sh": null,
-      "sa": null
+      "sh": 88,
+      "sa": 73
     },
     {
       "id": "v08",
@@ -705,13 +705,13 @@
       "id": "v35_10",
       "team": "virtus",
       "phase": "regular",
-      "round": 35,
-      "date": "2027-12-09",
+      "round": 14,
+      "date": "2026-12-09",
       "time": "20:30",
       "home": "Virtus Roma GVM",
       "away": "Umana San Giobbe Chiusi",
-      "sh": null,
-      "sa": null
+      "sh": 88,
+      "sa": 73
     },
     {
       "id": "l35_7",
@@ -729,12 +729,12 @@
   "standings": {
     "virtus": {
       "pos": 1,
-      "pts": 20,
-      "w": 10,
+      "pts": 22,
+      "w": 11,
       "l": 2
     },
     "luiss": {
-      "pos": 17,
+      "pos": 16,
       "pts": 6,
       "w": 3,
       "l": 9

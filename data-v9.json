@@ -1,6 +1,6 @@
 {
   "$schema_version": "9.0",
-  "last_updated": "2026-12-09T15:43:02.526837",
+  "last_updated": "2026-12-10T06:11:24.123003",
   "season": "2026-27",
   "config": {
     "season": "2026-27",
@@ -1022,8 +1022,21 @@
       "time": "20:30",
       "home": "Virtus GVM Roma 1960",
       "away": "Umana San Giobbe Chiusi",
-      "sh": null,
-      "sa": null,
+      "sh": 88,
+      "sa": 73,
+      "round": 14
+    },
+    {
+      "id": "v35_10",
+      "team_key": "virtus",
+      "competition_id": "b_naz_2526",
+      "phase": "regular",
+      "date": "2026-12-09",
+      "time": "20:30",
+      "home": "Virtus Roma GVM",
+      "away": "Umana San Giobbe Chiusi",
+      "sh": 88,
+      "sa": 73,
       "round": 14
     },
     {
@@ -1630,19 +1643,6 @@
       ]
     },
     {
-      "id": "v35_10",
-      "team_key": "virtus",
-      "competition_id": "b_naz_2526",
-      "phase": "regular",
-      "date": "2027-12-09",
-      "time": "20:30",
-      "home": "Virtus Roma GVM",
-      "away": "Umana San Giobbe Chiusi",
-      "sh": null,
-      "sa": null,
-      "round": 35
-    },
-    {
       "id": "l35_7",
       "team_key": "luiss",
       "competition_id": "b_naz_2526",
@@ -1659,12 +1659,12 @@
   "standings": {
     "virtus": {
       "pos": 1,
-      "pts": 20,
-      "w": 10,
+      "pts": 22,
+      "w": 11,
       "l": 2
     },
     "luiss": {
-      "pos": 17,
+      "pos": 16,
       "pts": 6,
       "w": 3,
       "l": 9
