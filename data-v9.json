@@ -1,6 +1,6 @@
 {
   "$schema_version": "9.0",
-  "last_updated": "2026-12-11T18:51:27.902764",
+  "last_updated": "2026-12-12T08:08:18.014736",
   "season": "2026-27",
   "config": {
     "season": "2026-27",
@@ -1048,8 +1048,21 @@
       "time": "20:00",
       "home": "Luiss Roma",
       "away": "Ristopro Fabriano",
-      "sh": null,
-      "sa": null,
+      "sh": 61,
+      "sa": 89,
+      "round": 14
+    },
+    {
+      "id": "l35_7",
+      "team_key": "luiss",
+      "competition_id": "b_naz_2526",
+      "phase": "regular",
+      "date": "2026-12-11",
+      "time": "20:00",
+      "home": "Luiss Roma",
+      "away": "Ristopro Fabriano",
+      "sh": 61,
+      "sa": 89,
       "round": 14
     },
     {
@@ -1641,19 +1654,6 @@
       "sources": [
         "config_static"
       ]
-    },
-    {
-      "id": "l35_7",
-      "team_key": "luiss",
-      "competition_id": "b_naz_2526",
-      "phase": "regular",
-      "date": "2027-12-11",
-      "time": "20:00",
-      "home": "Luiss Roma",
-      "away": "Ristopro Fabriano",
-      "sh": null,
-      "sa": null,
-      "round": 35
     }
   ],
   "standings": {
@@ -1664,10 +1664,10 @@
       "l": 2
     },
     "luiss": {
-      "pos": 17,
+      "pos": 16,
       "pts": 6,
       "w": 3,
-      "l": 9
+      "l": 10
     },
     "bc_roma_spqr": {
       "pos": 0,
