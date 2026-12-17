@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-16T23:20:04.400811",
+  "last_updated": "2026-12-17T22:36:46.731585",
   "season": "2026-27",
   "config": {
     "season": "2026-27",
@@ -724,6 +724,18 @@
       "away": "Ristopro Fabriano",
       "sh": 61,
       "sa": 89
+    },
+    {
+      "id": "l35_8",
+      "team": "luiss",
+      "phase": "regular",
+      "round": 35,
+      "date": "2027-12-21",
+      "time": "20:00",
+      "home": "Luiss Roma",
+      "away": "Fabo Herons Montecatini",
+      "sh": null,
+      "sa": null
     }
   ],
   "standings": {
