@@ -3,7 +3,7 @@
 // v2 — Strategia differenziata per asset statici e dati
 // ============================================================
 
-const CACHE_VERSION = 'basket-roma-v4';
+const CACHE_VERSION = 'basket-roma-v5';
 const STATIC_CACHE  = `${CACHE_VERSION}-static`;
 const DATA_CACHE    = `${CACHE_VERSION}-data`;
 
@@ -14,7 +14,11 @@ const STATIC_ASSETS = [
   './index.html',
   './manifest.json',
   './icon-192.png',
-  './icon-512.png'
+  './icon-512.png',
+  './assets/virtus-roma.png',
+  './assets/luiss-roma.png',
+  './assets/bc-roma.png',
+  './assets/maxima-roma.png'
 ];
 
 // ── INSTALL: pre-cache asset statici ─────────────────────────
@@ -91,14 +95,17 @@ self.addEventListener('fetch', e => {
 // ── Network-First per data.json ───────────────────────────────
 async function networkFirstData(request) {
   const cache = await caches.open(DATA_CACHE);
+  // Chiave cache stabile: senza query string (?v=timestamp rendeva
+  // il fallback offline irraggiungibile, chiave mai uguale).
+  const cacheKey = new URL(request.url);
+  cacheKey.search = '';
 
   // Race: rete vs timeout 4 secondi
   const networkPromise = fetch(request.clone())
     .then(async response => {
       if (response.ok) {
         // Salva in cache e notifica tutti i client aperti
-        await cache.put(request, response.clone());
-        notifyClients('DATA_UPDATED');
+        await cache.put(cacheKey.href, response.clone());
       }
       return response;
     });
@@ -111,7 +118,7 @@ async function networkFirstData(request) {
     return await Promise.race([networkPromise, timeoutPromise]);
   } catch {
     // Rete assente o lenta → servi dalla cache
-    const cached = await cache.match(request);
+    const cached = await cache.match(cacheKey.href);
     if (cached) return cached;
     // Nessuna cache → risposta di emergenza
     return new Response(
@@ -160,12 +167,6 @@ async function cacheFirstStatic(request) {
     // Risorsa non in cache e offline — restituisce 503 silenzioso
     return new Response('Offline', { status: 503, statusText: 'Service Unavailable' });
   }
-}
-
-// ── Notifica ai client ────────────────────────────────────────
-async function notifyClients(type) {
-  const clients = await self.clients.matchAll({ includeUncontrolled: true });
-  clients.forEach(client => client.postMessage({ type }));
 }
 
 // ── Ricevi messaggi dai client (es. SKIP_WAITING da applyUpdate()) ─────────
