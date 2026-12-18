@@ -1,6 +1,6 @@
 {
   "$schema_version": "9.0",
-  "last_updated": "2026-12-18T08:58:49.770603",
+  "last_updated": "2026-12-18T12:26:17.089787",
   "season": "2026-27",
   "config": {
     "season": "2026-27",
@@ -1440,7 +1440,7 @@
       "competition_id": "b_naz_2627",
       "phase": "regular",
       "date": "2027-01-09",
-      "time": "20:00",
+      "time": "21:00",
       "home": "Virtus Roma GVM",
       "away": "Liofilchem Roseto",
       "sh": null,
