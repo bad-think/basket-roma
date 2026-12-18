@@ -1,6 +1,6 @@
 {
   "$schema_version": "9.0",
-  "last_updated": "2026-12-18T07:40:43.835494",
+  "last_updated": "2026-12-18T07:46:20.057043",
   "season": "2026-27",
   "config": {
     "season": "2026-27",
@@ -32,16 +32,25 @@
             "fetcher": "lnp",
             "girone": "B",
             "source_slug": "serie-b",
-            "rss_section": null,
             "phases": [
               "regular",
               "playoff",
               "playout"
             ],
             "enabled": true,
-            "home_games": [],
-            "legabasket_id": 0,
-            "legabasket_id_slug": ""
+            "team_slug": "virtus-gvm-roma-1960",
+            "note": "Regular+classifica via API Domino LNP (ita3_b), verificata 18/12/2026"
+          },
+          {
+            "id": "coppa_lnp_2627",
+            "type": "cup",
+            "category": "Coppa Italia LNP",
+            "fetcher": "coppa_lnp",
+            "phases": [
+              "cup"
+            ],
+            "enabled": true,
+            "note": "Final Four 12-14/03/2027 sede unica da definire; qualificate prime 2 girone A e B al termine andata (DOA FIP 2026-27). Pagina evento LNP non pubblicata al 18/12/2026."
           }
         ]
       },
@@ -69,16 +78,25 @@
             "fetcher": "lnp",
             "girone": "B",
             "source_slug": "serie-b",
-            "rss_section": null,
             "phases": [
               "regular",
               "playoff",
               "playout"
             ],
             "enabled": true,
-            "home_games": [],
-            "legabasket_id": 0,
-            "legabasket_id_slug": ""
+            "team_slug": "luiss-roma",
+            "note": "Regular+classifica via API Domino LNP (ita3_b), verificata 18/12/2026"
+          },
+          {
+            "id": "coppa_lnp_2627",
+            "type": "cup",
+            "category": "Coppa Italia LNP",
+            "fetcher": "coppa_lnp",
+            "phases": [
+              "cup"
+            ],
+            "enabled": true,
+            "note": "Final Four 12-14/03/2027 sede unica da definire; qualificate prime 2 girone A e B al termine andata (DOA FIP 2026-27). Pagina evento LNP non pubblicata al 18/12/2026."
           }
         ]
       },
@@ -98,7 +116,8 @@
         "venue": {
           "name": "PalaTiziano – Palazzetto dello Sport",
           "address": "Piazza Apollodoro 10, 00196 Roma",
-          "maps_url": "https://maps.google.com/?q=Palazzetto+dello+Sport+Piazza+Apollodoro+10+Roma"
+          "maps_url": "https://maps.google.com/?q=Palazzetto+dello+Sport+Piazza+Apollodoro+10+Roma",
+          "note": "Sede provvisoria 2026-27. Arena definitiva: Centrale del Foro Italico (in ristrutturazione)."
         },
         "active_competitions": [
           {
@@ -106,9 +125,7 @@
             "type": "championship",
             "category": "A",
             "fetcher": "lba",
-            "girone": "",
             "source_slug": "bc-roma-spqr",
-            "rss_section": null,
             "phases": [
               "regular",
               "playoff"
@@ -207,51 +224,55 @@
               }
             ],
             "legabasket_id": 1761,
-            "legabasket_id_slug": "bc-roma-spqr"
+            "legabasket_id_slug": "bc-roma-spqr",
+            "first_game": "2026-09-27",
+            "note": "G1 TRASF vs Nutribullet Treviso. Prima CASA: G2 04/10 vs Bertram Derthona. Sosta nazionali: 29/11, 28/02."
           },
           {
             "id": "eurocup_2627",
             "type": "eurocup",
             "category": "EuroCup",
             "fetcher": "eurocup",
-            "girone": "",
             "source_slug": "roma-basketball",
-            "rss_section": null,
             "phases": [
               "regular",
               "knockout"
             ],
-            "enabled": false,
-            "home_games": [
-              {
-                "r": 2,
-                "date": "2026-10-06",
-                "time": "20:00",
-                "opponent": "Lietkabelis Panevezys"
-              },
-              {
-                "r": 3,
-                "date": "2026-10-14",
-                "time": "20:00",
-                "opponent": "Balkan Botevgrad"
-              },
-              {
-                "r": 4,
-                "date": "2026-10-21",
-                "time": "20:00",
-                "opponent": "BOSNA BH Telecom Sarajevo"
-              },
-              {
-                "r": 6,
-                "date": "2026-11-11",
-                "time": "20:00",
-                "opponent": "ratiopharm Ulm"
-              }
+            "enabled": true,
+            "eurocup_code": "BCR",
+            "eurocup_group": "D",
+            "eurocup_name": "Roma Basketball",
+            "first_home_game": "2026-10-07",
+            "first_home_opponent": "Lietkabelis Panevezys",
+            "note": "Fetcher eurocup.py via api-live.euroleague.net, verificato 18/12/2026. Gruppo D.",
+            "eurocup_group_d": {
+              "avversari": [
+                "Bahcesehir College Istanbul",
+                "Lietkabelis Panevezys",
+                "BOSNA BH Telecom Sarajevo",
+                "PAOK Thessaloniki",
+                "Kids&Us Manresa",
+                "Balkan Botevgrad",
+                "ratiopharm Ulm"
+              ],
+              "note": "AS Monaco esclusa per insolvenza (luglio 2026)"
+            }
+          },
+          {
+            "id": "coppa_lba_2627",
+            "type": "cup",
+            "category": "Coppa Italia LBA",
+            "fetcher": "coppa_lba",
+            "phases": [
+              "cup"
             ],
-            "legabasket_id": 0,
-            "legabasket_id_slug": ""
+            "enabled": true,
+            "legabasket_id": 1761,
+            "note": "Frecciarossa Final Eight Torino Inalpi Arena 18-21/02/2027; qualificate top-8 girone andata (15ª giornata 10/01/2027). API LBA competizione id 606 verificata 18/12/2026, gare non ancora pubblicate."
           }
-        ]
+        ],
+        "legabasket_id": 1761,
+        "legabasket_slug": "bc-roma-spqr"
       },
       {
         "key": "maxima_roma",
@@ -266,7 +287,8 @@
         "venue": {
           "name": "Palazzo dello Sport – PalaEUR",
           "address": "Piazza Guglielmo Marconi, 00144 Roma",
-          "maps_url": "https://maps.google.com/?q=Palazzo+dello+Sport+EUR+Roma"
+          "maps_url": "https://maps.google.com/?q=Palazzo+dello+Sport+EUR+Roma",
+          "capacity": 11200
         },
         "active_competitions": [
           {
@@ -274,9 +296,7 @@
             "type": "championship",
             "category": "A",
             "fetcher": "lba",
-            "girone": "",
             "source_slug": "maxima-roma",
-            "rss_section": null,
             "phases": [
               "regular",
               "playoff"
@@ -369,26 +389,40 @@
               }
             ],
             "legabasket_id": 1762,
-            "legabasket_id_slug": "maxima-roma"
+            "legabasket_id_slug": "maxima-roma",
+            "first_game": "2026-09-27",
+            "note": "G1 CASA vs Napoli Basketball (27/09, PalaEUR). Derby G3 11/10 CASA vs BC Roma SPQR. Sosta: 29/11, 28/02."
           },
           {
             "id": "eurocup_2627",
             "type": "eurocup",
             "category": "EuroCup",
             "fetcher": "eurocup",
-            "girone": "",
             "source_slug": "maxima-roma",
-            "rss_section": null,
             "phases": [
               "regular",
               "knockout"
             ],
-            "enabled": false,
-            "home_games": [],
-            "legabasket_id": 0,
-            "legabasket_id_slug": ""
+            "enabled": true,
+            "eurocup_code": "MRO",
+            "eurocup_group": "B",
+            "note": "Fetcher eurocup.py via api-live.euroleague.net, verificato 18/12/2026. Gruppo B."
+          },
+          {
+            "id": "coppa_lba_2627",
+            "type": "cup",
+            "category": "Coppa Italia LBA",
+            "fetcher": "coppa_lba",
+            "phases": [
+              "cup"
+            ],
+            "enabled": true,
+            "legabasket_id": 1762,
+            "note": "Frecciarossa Final Eight Torino Inalpi Arena 18-21/02/2027; qualificate top-8 girone andata (15ª giornata 10/01/2027). API LBA competizione id 606 verificata 18/12/2026, gare non ancora pubblicate."
           }
-        ]
+        ],
+        "legabasket_id": 1762,
+        "legabasket_slug": "maxima-roma"
       }
     ],
     "rss_feeds": [
@@ -397,83 +431,65 @@
         "categories": [
           "B Nazionale"
         ],
-        "enabled": true
+        "enabled": true,
+        "note": "Feed Serie B Sportando — 200 OK dal runner, contenuto soggetto a variazioni stagionali"
       },
       {
         "url": "https://www.pianetabasket.com/rss/?section=38",
         "categories": [
           "B Nazionale"
         ],
-        "enabled": false
+        "enabled": false,
+        "note": "HTTP 404 da agosto 2026 — sezione Serie B rimossa o rinominata. Da riverificare."
       },
       {
         "url": "https://www.pianetabasket.com/rss/?section=2",
         "categories": [
           "A"
         ],
-        "enabled": false
+        "enabled": false,
+        "note": "Serie A LBA — attivato 31/08/2026 (BC Roma SPQR e Maxima Roma in LBA) — HTTP 404 da settembre 2026. Riabilitare quando PianetaBasket ripristina il feed."
       },
       {
         "url": "https://www.pianetabasket.com/rss/?section=35",
         "categories": [
           "EuroCup"
         ],
-        "enabled": false
+        "enabled": false,
+        "note": "EuroCup — attivato 31/08/2026 (BC Roma SPQR in EuroCup Gruppo D) — HTTP 404 da settembre 2026. Riabilitare quando PianetaBasket ripristina il feed."
       },
       {
         "url": "https://www.pianetabasket.com/rss/?section=43",
         "categories": [
           "A2"
         ],
-        "enabled": false
+        "enabled": false,
+        "note": "Disponibile per futuro uso A2"
       },
       {
         "url": "https://www.basketinside.com/feed/",
         "categories": [
           "all"
         ],
-        "enabled": false
+        "enabled": false,
+        "note": "WordPress restituisce HTML invece di XML — da investigare"
       }
     ],
-    "series_closed": [
-      {
-        "team_key": "luiss",
-        "competition_id": "b_naz_2526",
-        "phase": "playoff",
-        "opponent": "Logiman Orzinuovi",
-        "result": "0-3",
-        "team_advances": false,
-        "round_name": "QF",
-        "note": "Eliminata QF 2025-26 (G3 casa 72-89)",
-        "next_opponent": "",
-        "next_opponent_seed": null
+    "series_closed": [],
+    "match_id_overrides": [],
+    "lba_season_info": {
+      "start": "2026-09-27",
+      "end_regular": "2027-05-09",
+      "coppa_italia_final8": {
+        "city": "Torino",
+        "venue": "Inalpi Arena",
+        "dates": "2027-02-18/21"
       },
-      {
-        "team_key": "virtus",
-        "competition_id": "b_naz_2526",
-        "phase": "playoff",
-        "opponent": "Paffoni Fulgor Basket Omegna",
-        "result": "3-0",
-        "team_advances": true,
-        "round_name": "QF",
-        "note": "Vincente QF 2025-26 (G3 trasferta 75-64), passa a SF vs Rucker (vincente Serie 4)",
-        "next_opponent": "",
-        "next_opponent_seed": null
-      },
-      {
-        "team_key": "virtus",
-        "competition_id": "b_naz_2526",
-        "phase": "playoff",
-        "opponent": "Rucker San Vendemiano",
-        "result": "3-2",
-        "team_advances": true,
-        "round_name": "SF",
-        "note": "Vincente SF 2025-26 (3-2 su Rucker, serie a G5 31/5 86-62). Finale vs Montecatini (vincente Tabellone 1, 2A). Pattern home CCFFC confermato da calendario LNP (G1/G2/G5 casa Virtus).",
-        "next_opponent": "",
-        "next_opponent_seed": null
-      }
-    ],
-    "match_id_overrides": []
+      "sosta_nazionali": [
+        "2026-11-29",
+        "2027-02-28"
+      ]
+    }
   },
   "matches": [
     {
@@ -482,20 +498,58 @@
       "competition_id": "lba_2627",
       "phase": "regular",
       "date": "2026-09-27",
-      "time": "18:00",
+      "time": "18:15",
       "home": "Maxima Roma",
       "away": "Napoli Basketball",
-      "sh": null,
-      "sa": null,
+      "sh": 75,
+      "sa": 94,
+      "round": 1,
       "game_num": 1,
       "sources": [
-        "config_static"
+        "config_static",
+        "lba_api"
+      ],
+      "external_id": "25604"
+    },
+    {
+      "id": "maxima_roma_eurocup_U2026_6",
+      "team_key": "maxima_roma",
+      "competition_id": "eurocup_2627",
+      "phase": "regular",
+      "date": "2026-09-30",
+      "time": "21:00",
+      "home": "Maxima Roma",
+      "away": "U-BT Cluj-Napoca",
+      "sh": 89,
+      "sa": 55,
+      "round": 1,
+      "sources": [
+        "eurocup_api"
+      ],
+      "external_id": "U2026_6",
+      "periods": [
+        [
+          34,
+          18
+        ],
+        [
+          21,
+          12
+        ],
+        [
+          27,
+          10
+        ],
+        [
+          7,
+          15
+        ]
       ]
     },
     {
       "id": "l01",
       "team_key": "luiss",
-      "competition_id": "b_naz_2526",
+      "competition_id": "b_naz_2627",
       "phase": "regular",
       "date": "2026-10-02",
       "time": "20:30",
@@ -503,20 +557,11 @@
       "away": "Benacquista Assicurazioni Latina",
       "sh": 55,
       "sa": 82,
-      "round": 2
-    },
-    {
-      "id": "l35",
-      "team_key": "luiss",
-      "competition_id": "b_naz_2526",
-      "phase": "regular",
-      "date": "2026-10-02",
-      "time": "20:30",
-      "home": "Luiss Roma",
-      "away": "Benacquista Assicurazioni Latina",
-      "sh": 55,
-      "sa": 82,
-      "round": 2
+      "round": 2,
+      "sources": [
+        "lnp_domino"
+      ],
+      "external_id": "ita3_b_416"
     },
     {
       "id": "bc_roma_spqr_lba_2026-10-04_bertram_dert",
@@ -524,78 +569,144 @@
       "competition_id": "lba_2627",
       "phase": "regular",
       "date": "2026-10-04",
-      "time": "20:00",
+      "time": "16:00",
       "home": "BC Roma SPQR",
       "away": "Bertram Derthona Tortona",
-      "sh": null,
-      "sa": null,
+      "sh": 108,
+      "sa": 70,
+      "round": 2,
       "game_num": 2,
       "sources": [
-        "config_static"
+        "config_static",
+        "lba_api"
+      ],
+      "external_id": "25369"
+    },
+    {
+      "id": "bc_roma_spqr_eurocup_U2026_29",
+      "team_key": "bc_roma_spqr",
+      "competition_id": "eurocup_2627",
+      "phase": "regular",
+      "date": "2026-10-07",
+      "time": "20:00",
+      "home": "Roma Basketball",
+      "away": "Lietkabelis Panevezys",
+      "sh": 92,
+      "sa": 87,
+      "round": 2,
+      "sources": [
+        "eurocup_api"
+      ],
+      "external_id": "U2026_29",
+      "periods": [
+        [
+          22,
+          11
+        ],
+        [
+          21,
+          27
+        ],
+        [
+          27,
+          25
+        ],
+        [
+          22,
+          24
+        ]
       ]
     },
     {
       "id": "v02",
       "team_key": "virtus",
-      "competition_id": "b_naz_2526",
+      "competition_id": "b_naz_2627",
       "phase": "regular",
       "date": "2026-10-10",
       "time": "20:00",
-      "home": "Virtus GVM Roma 1960",
+      "home": "Virtus Roma GVM",
       "away": "Consultinvest Loreto Pesaro",
       "sh": 94,
       "sa": 65,
-      "round": 3
+      "round": 3,
+      "sources": [
+        "lnp_domino"
+      ],
+      "external_id": "ita3_b_424"
     },
     {
-      "id": "v35_4",
-      "team_key": "virtus",
-      "competition_id": "b_naz_2526",
-      "phase": "regular",
-      "date": "2026-10-10",
-      "time": "20:00",
-      "home": "Virtus GVM Roma 1960",
-      "away": "Consultinvest Loreto Pesaro",
-      "sh": 94,
-      "sa": 65,
-      "round": 3
-    },
-    {
-      "id": "maxima_roma_lba_2026-10-11_bc_roma_spqr",
+      "id": "maxima_roma_lba_25378",
       "team_key": "maxima_roma",
       "competition_id": "lba_2627",
       "phase": "regular",
       "date": "2026-10-11",
-      "time": "18:00",
+      "time": "18:15",
       "home": "Maxima Roma",
-      "away": "BC Roma SPQR",
-      "sh": null,
-      "sa": null,
-      "game_num": 3,
+      "away": "BC Roma",
+      "sh": 96,
+      "sa": 95,
+      "round": 3,
       "sources": [
-        "config_static"
+        "lba_api"
+      ],
+      "external_id": "25378"
+    },
+    {
+      "id": "bc_roma_spqr_eurocup_U2026_48",
+      "team_key": "bc_roma_spqr",
+      "competition_id": "eurocup_2627",
+      "phase": "regular",
+      "date": "2026-10-13",
+      "time": "20:00",
+      "home": "Roma Basketball",
+      "away": "Balkan Botevgrad",
+      "sh": 77,
+      "sa": 72,
+      "round": 3,
+      "sources": [
+        "eurocup_api"
+      ],
+      "external_id": "U2026_48",
+      "periods": [
+        [
+          13,
+          12
+        ],
+        [
+          16,
+          21
+        ],
+        [
+          18,
+          12
+        ],
+        [
+          22,
+          24
+        ]
       ]
     },
     {
-      "id": "bc_roma_spqr_lba_2026-10-18_umana_reyer_",
+      "id": "bc_roma_spqr_lba_25385",
       "team_key": "bc_roma_spqr",
       "competition_id": "lba_2627",
       "phase": "regular",
-      "date": "2026-10-18",
-      "time": "20:00",
+      "date": "2026-10-17",
+      "time": "16:00",
       "home": "BC Roma SPQR",
       "away": "Umana Reyer Venezia",
-      "sh": null,
-      "sa": null,
-      "game_num": 4,
+      "sh": 98,
+      "sa": 104,
+      "round": 4,
       "sources": [
-        "config_static"
-      ]
+        "lba_api"
+      ],
+      "external_id": "25385"
     },
     {
       "id": "l02",
       "team_key": "luiss",
-      "competition_id": "b_naz_2526",
+      "competition_id": "b_naz_2627",
       "phase": "regular",
       "date": "2026-10-18",
       "time": "18:00",
@@ -603,77 +714,51 @@
       "away": "Umana San Giobbe Chiusi",
       "sh": 91,
       "sa": 87,
-      "round": 4
+      "round": 4,
+      "sources": [
+        "lnp_domino"
+      ],
+      "external_id": "ita3_b_434"
     },
     {
-      "id": "l35_2",
-      "team_key": "luiss",
-      "competition_id": "b_naz_2526",
+      "id": "maxima_roma_eurocup_U2026_56",
+      "team_key": "maxima_roma",
+      "competition_id": "eurocup_2627",
       "phase": "regular",
-      "date": "2026-10-18",
-      "time": "18:00",
-      "home": "Luiss Roma",
-      "away": "Umana San Giobbe Chiusi",
-      "sh": 91,
-      "sa": 87,
-      "round": 4
+      "date": "2026-10-21",
+      "time": "20:30",
+      "home": "Maxima Roma",
+      "away": "Umana Reyer Venice",
+      "sh": 90,
+      "sa": 79,
+      "round": 4,
+      "sources": [
+        "eurocup_api"
+      ],
+      "external_id": "U2026_56",
+      "periods": [
+        [
+          23,
+          18
+        ],
+        [
+          22,
+          27
+        ],
+        [
+          19,
+          12
+        ],
+        [
+          26,
+          22
+        ]
+      ]
     },
     {
       "id": "v01",
       "team_key": "virtus",
-      "competition_id": "b_naz_2526",
-      "phase": "regular",
-      "date": "2026-10-21",
-      "time": "20:00",
-      "home": "Virtus GVM Roma 1960",
-      "away": "Felice Scandone Avellino",
-      "sh": 76,
-      "sa": 62,
-      "round": 5
-    },
-    {
-      "id": "v35",
-      "team_key": "virtus",
-      "competition_id": "b_naz_2526",
-      "phase": "regular",
-      "date": "2026-10-21",
-      "time": "20:00",
-      "home": "Virtus GVM Roma 1960",
-      "away": "Felice Scandone Avellino",
-      "sh": 76,
-      "sa": 62,
-      "round": 5
-    },
-    {
-      "id": "v35_2",
-      "team_key": "virtus",
-      "competition_id": "b_naz_2526",
-      "phase": "regular",
-      "date": "2026-10-21",
-      "time": "20:00",
-      "home": "Virtus GVM Roma 1960",
-      "away": "Felice Scandone Avellino",
-      "sh": 76,
-      "sa": 62,
-      "round": 5
-    },
-    {
-      "id": "v35_3",
-      "team_key": "virtus",
-      "competition_id": "b_naz_2526",
-      "phase": "regular",
-      "date": "2026-10-21",
-      "time": "20:00",
-      "home": "Virtus GVM Roma 1960",
-      "away": "Felice Scandone Avellino",
-      "sh": 76,
-      "sa": 62,
-      "round": 5
-    },
-    {
-      "id": "v35_5",
-      "team_key": "virtus",
-      "competition_id": "b_naz_2526",
+      "competition_id": "b_naz_2627",
       "phase": "regular",
       "date": "2026-10-21",
       "time": "20:00",
@@ -681,7 +766,11 @@
       "away": "Felice Scandone Avellino",
       "sh": 76,
       "sa": 62,
-      "round": 5
+      "round": 1,
+      "sources": [
+        "lnp_domino"
+      ],
+      "external_id": "ita3_b_406"
     },
     {
       "id": "maxima_roma_lba_2026-10-25_apu_old_wild",
@@ -689,33 +778,23 @@
       "competition_id": "lba_2627",
       "phase": "regular",
       "date": "2026-10-25",
-      "time": "18:00",
+      "time": "16:30",
       "home": "Maxima Roma",
       "away": "APU Old Wild West Udine",
-      "sh": null,
-      "sa": null,
+      "sh": 81,
+      "sa": 75,
+      "round": 5,
       "game_num": 5,
       "sources": [
-        "config_static"
-      ]
+        "config_static",
+        "lba_api"
+      ],
+      "external_id": "25396"
     },
     {
       "id": "v03",
       "team_key": "virtus",
-      "competition_id": "b_naz_2526",
-      "phase": "regular",
-      "date": "2026-10-26",
-      "time": "20:30",
-      "home": "Virtus GVM Roma 1960",
-      "away": "Allianz Pazienza Cestistica San Severo",
-      "sh": 92,
-      "sa": 77,
-      "round": 6
-    },
-    {
-      "id": "v35_6",
-      "team_key": "virtus",
-      "competition_id": "b_naz_2526",
+      "competition_id": "b_naz_2627",
       "phase": "regular",
       "date": "2026-10-26",
       "time": "20:30",
@@ -723,41 +802,68 @@
       "away": "Allianz Pazienza Cestistica San Severo",
       "sh": 92,
       "sa": 77,
-      "round": 6
+      "round": 5,
+      "sources": [
+        "lnp_domino"
+      ],
+      "external_id": "ita3_b_443"
     },
     {
-      "id": "bc_roma_spqr_lba_2026-11-01_longobardi_s",
+      "id": "bc_roma_spqr_eurocup_U2026_79",
       "team_key": "bc_roma_spqr",
-      "competition_id": "lba_2627",
+      "competition_id": "eurocup_2627",
       "phase": "regular",
-      "date": "2026-11-01",
+      "date": "2026-10-27",
       "time": "20:00",
-      "home": "BC Roma SPQR",
-      "away": "Longobardi Scafati Basket",
-      "sh": null,
-      "sa": null,
-      "game_num": 6,
+      "home": "Roma Basketball",
+      "away": "BOSNA BH Telecom Sarajevo",
+      "sh": 80,
+      "sa": 85,
+      "round": 5,
       "sources": [
-        "config_static"
+        "eurocup_api"
+      ],
+      "external_id": "U2026_79",
+      "periods": [
+        [
+          21,
+          16
+        ],
+        [
+          20,
+          27
+        ],
+        [
+          26,
+          20
+        ],
+        [
+          13,
+          22
+        ]
       ]
     },
     {
-      "id": "l03",
-      "team_key": "luiss",
-      "competition_id": "b_naz_2526",
+      "id": "bc_roma_spqr_lba_25401",
+      "team_key": "bc_roma_spqr",
+      "competition_id": "lba_2627",
       "phase": "regular",
-      "date": "2026-11-01",
-      "time": "18:00",
-      "home": "Luiss Roma",
-      "away": "Pielle Livorno",
-      "sh": 70,
-      "sa": 77,
-      "round": 7
+      "date": "2026-10-31",
+      "time": "20:00",
+      "home": "BC Roma SPQR",
+      "away": "Longobardi Scafati Basket",
+      "sh": 103,
+      "sa": 90,
+      "round": 6,
+      "sources": [
+        "lba_api"
+      ],
+      "external_id": "25401"
     },
     {
       "id": "l35_3",
       "team_key": "luiss",
-      "competition_id": "b_naz_2526",
+      "competition_id": "b_naz_2627",
       "phase": "regular",
       "date": "2026-11-01",
       "time": "18:00",
@@ -765,25 +871,51 @@
       "away": "Verodol CBD Pielle Livorno",
       "sh": 70,
       "sa": 77,
-      "round": 7
+      "round": 6,
+      "sources": [
+        "lnp_domino"
+      ],
+      "external_id": "ita3_b_451"
+    },
+    {
+      "id": "maxima_roma_eurocup_U2026_87",
+      "team_key": "maxima_roma",
+      "competition_id": "eurocup_2627",
+      "phase": "regular",
+      "date": "2026-11-04",
+      "time": "20:30",
+      "home": "Maxima Roma",
+      "away": "London Lions",
+      "sh": 86,
+      "sa": 84,
+      "round": 6,
+      "sources": [
+        "eurocup_api"
+      ],
+      "external_id": "U2026_87",
+      "periods": [
+        [
+          16,
+          22
+        ],
+        [
+          26,
+          22
+        ],
+        [
+          21,
+          11
+        ],
+        [
+          13,
+          21
+        ]
+      ]
     },
     {
       "id": "v04",
       "team_key": "virtus",
-      "competition_id": "b_naz_2526",
-      "phase": "regular",
-      "date": "2026-11-06",
-      "time": "20:30",
-      "home": "Virtus GVM Roma 1960",
-      "away": "Benacquista Assicurazioni Latina",
-      "sh": 85,
-      "sa": 60,
-      "round": 8
-    },
-    {
-      "id": "v35_7",
-      "team_key": "virtus",
-      "competition_id": "b_naz_2526",
+      "competition_id": "b_naz_2627",
       "phase": "regular",
       "date": "2026-11-06",
       "time": "20:30",
@@ -791,7 +923,11 @@
       "away": "Benacquista Assicurazioni Latina",
       "sh": 85,
       "sa": 60,
-      "round": 8
+      "round": 7,
+      "sources": [
+        "lnp_domino"
+      ],
+      "external_id": "ita3_b_461"
     },
     {
       "id": "maxima_roma_lba_2026-11-08_acqua_s.bern",
@@ -799,33 +935,58 @@
       "competition_id": "lba_2627",
       "phase": "regular",
       "date": "2026-11-08",
-      "time": "18:00",
+      "time": "16:00",
       "home": "Maxima Roma",
       "away": "Acqua S.Bernardo Cantù",
-      "sh": null,
-      "sa": null,
+      "sh": 99,
+      "sa": 87,
+      "round": 7,
       "game_num": 7,
       "sources": [
-        "config_static"
-      ]
+        "config_static",
+        "lba_api"
+      ],
+      "external_id": "25412"
     },
     {
-      "id": "l04",
-      "team_key": "luiss",
-      "competition_id": "b_naz_2526",
+      "id": "bc_roma_spqr_eurocup_U2026_110",
+      "team_key": "bc_roma_spqr",
+      "competition_id": "eurocup_2627",
       "phase": "regular",
-      "date": "2026-11-12",
-      "time": "20:30",
-      "home": "Luiss Roma",
-      "away": "PSA Napoli Est",
-      "sh": 92,
-      "sa": 93,
-      "round": 9
+      "date": "2026-11-11",
+      "time": "20:00",
+      "home": "Roma Basketball",
+      "away": "ratiopharm ulm",
+      "sh": 83,
+      "sa": 78,
+      "round": 7,
+      "sources": [
+        "eurocup_api"
+      ],
+      "external_id": "U2026_110",
+      "periods": [
+        [
+          11,
+          15
+        ],
+        [
+          24,
+          19
+        ],
+        [
+          27,
+          16
+        ],
+        [
+          21,
+          28
+        ]
+      ]
     },
     {
       "id": "l09_2",
       "team_key": "luiss",
-      "competition_id": "b_naz_2526",
+      "competition_id": "b_naz_2627",
       "phase": "regular",
       "date": "2026-11-12",
       "time": "20:30",
@@ -833,41 +994,33 @@
       "away": "Skills4u Napoli Est",
       "sh": 92,
       "sa": 93,
-      "round": 9
+      "round": 8,
+      "sources": [
+        "lnp_domino"
+      ],
+      "external_id": "ita3_b_469"
     },
     {
-      "id": "l35_4",
-      "team_key": "luiss",
-      "competition_id": "b_naz_2526",
-      "phase": "regular",
-      "date": "2026-11-12",
-      "time": "20:30",
-      "home": "Luiss Roma",
-      "away": "PSA Napoli Est",
-      "sh": 92,
-      "sa": 93,
-      "round": 9
-    },
-    {
-      "id": "bc_roma_spqr_lba_2026-11-15_tezenis_vero",
+      "id": "bc_roma_spqr_lba_25416",
       "team_key": "bc_roma_spqr",
       "competition_id": "lba_2627",
       "phase": "regular",
-      "date": "2026-11-15",
-      "time": "20:00",
+      "date": "2026-11-14",
+      "time": "20:30",
       "home": "BC Roma SPQR",
       "away": "Tezenis Verona",
-      "sh": null,
-      "sa": null,
-      "game_num": 8,
+      "sh": 88,
+      "sa": 89,
+      "round": 8,
       "sources": [
-        "config_static"
-      ]
+        "lba_api"
+      ],
+      "external_id": "25416"
     },
     {
       "id": "l05",
       "team_key": "luiss",
-      "competition_id": "b_naz_2526",
+      "competition_id": "b_naz_2627",
       "phase": "regular",
       "date": "2026-11-15",
       "time": "18:00",
@@ -875,38 +1028,51 @@
       "away": "Liofilchem Roseto",
       "sh": 82,
       "sa": 103,
-      "round": 10
+      "round": 9,
+      "sources": [
+        "lnp_domino"
+      ],
+      "external_id": "ita3_b_479"
     },
     {
-      "id": "l35_5",
-      "team_key": "luiss",
-      "competition_id": "b_naz_2526",
+      "id": "bc_roma_spqr_eurocup_U2026_128",
+      "team_key": "bc_roma_spqr",
+      "competition_id": "eurocup_2627",
       "phase": "regular",
-      "date": "2026-11-15",
-      "time": "18:00",
-      "home": "Luiss Roma",
-      "away": "Liofilchem Roseto",
-      "sh": 82,
-      "sa": 103,
-      "round": 10
+      "date": "2026-11-17",
+      "time": "20:00",
+      "home": "Roma Basketball",
+      "away": "Bahcesehir College Istanbul",
+      "sh": 70,
+      "sa": 92,
+      "round": 8,
+      "sources": [
+        "eurocup_api"
+      ],
+      "external_id": "U2026_128",
+      "periods": [
+        [
+          15,
+          17
+        ],
+        [
+          18,
+          30
+        ],
+        [
+          23,
+          23
+        ],
+        [
+          14,
+          22
+        ]
+      ]
     },
     {
       "id": "v05",
       "team_key": "virtus",
-      "competition_id": "b_naz_2526",
-      "phase": "regular",
-      "date": "2026-11-21",
-      "time": "20:00",
-      "home": "Virtus GVM Roma 1960",
-      "away": "Fabo Herons Montecatini",
-      "sh": 71,
-      "sa": 61,
-      "round": 11
-    },
-    {
-      "id": "v35_8",
-      "team_key": "virtus",
-      "competition_id": "b_naz_2526",
+      "competition_id": "b_naz_2627",
       "phase": "regular",
       "date": "2026-11-21",
       "time": "20:00",
@@ -914,7 +1080,11 @@
       "away": "Fabo Herons Montecatini",
       "sh": 71,
       "sa": 61,
-      "round": 11
+      "round": 10,
+      "sources": [
+        "lnp_domino"
+      ],
+      "external_id": "ita3_b_487"
     },
     {
       "id": "maxima_roma_lba_2026-11-22_nutribullet_",
@@ -925,17 +1095,20 @@
       "time": "18:00",
       "home": "Maxima Roma",
       "away": "Nutribullet Treviso Basket",
-      "sh": null,
-      "sa": null,
+      "sh": 108,
+      "sa": 91,
+      "round": 9,
       "game_num": 9,
       "sources": [
-        "config_static"
-      ]
+        "config_static",
+        "lba_api"
+      ],
+      "external_id": "25429"
     },
     {
       "id": "l06",
       "team_key": "luiss",
-      "competition_id": "b_naz_2526",
+      "competition_id": "b_naz_2627",
       "phase": "regular",
       "date": "2026-12-05",
       "time": "17:00",
@@ -943,38 +1116,16 @@
       "away": "Tema Sinergie Faenza",
       "sh": 58,
       "sa": 88,
-      "round": 13
-    },
-    {
-      "id": "l35_6",
-      "team_key": "luiss",
-      "competition_id": "b_naz_2526",
-      "phase": "regular",
-      "date": "2026-12-05",
-      "time": "17:00",
-      "home": "Luiss Roma",
-      "away": "Tema Sinergie Faenza",
-      "sh": 58,
-      "sa": 88,
-      "round": 13
-    },
-    {
-      "id": "v06",
-      "team_key": "virtus",
-      "competition_id": "b_naz_2526",
-      "phase": "regular",
-      "date": "2026-12-05",
-      "time": "21:00",
-      "home": "Virtus GVM Roma 1960",
-      "away": "PSA Napoli Est",
-      "sh": 105,
-      "sa": 76,
-      "round": 13
+      "round": 12,
+      "sources": [
+        "lnp_domino"
+      ],
+      "external_id": "ita3_b_504"
     },
     {
       "id": "v13_2",
       "team_key": "virtus",
-      "competition_id": "b_naz_2526",
+      "competition_id": "b_naz_2627",
       "phase": "regular",
       "date": "2026-12-05",
       "time": "21:00",
@@ -982,20 +1133,11 @@
       "away": "Skills4u Napoli Est",
       "sh": 105,
       "sa": 76,
-      "round": 13
-    },
-    {
-      "id": "v35_9",
-      "team_key": "virtus",
-      "competition_id": "b_naz_2526",
-      "phase": "regular",
-      "date": "2026-12-05",
-      "time": "21:00",
-      "home": "Virtus Roma GVM",
-      "away": "Skills4u Napoli Est",
-      "sh": 105,
-      "sa": 76,
-      "round": 13
+      "round": 12,
+      "sources": [
+        "lnp_domino"
+      ],
+      "external_id": "ita3_b_505"
     },
     {
       "id": "bc_roma_spqr_lba_2026-12-06_dolomiti_ene",
@@ -1003,33 +1145,58 @@
       "competition_id": "lba_2627",
       "phase": "regular",
       "date": "2026-12-06",
-      "time": "20:00",
+      "time": "18:00",
       "home": "BC Roma SPQR",
       "away": "Dolomiti Energia Trentino",
-      "sh": null,
-      "sa": null,
+      "sh": 106,
+      "sa": 102,
+      "round": 10,
       "game_num": 10,
       "sources": [
-        "config_static"
+        "config_static",
+        "lba_api"
+      ],
+      "external_id": "25432"
+    },
+    {
+      "id": "maxima_roma_eurocup_U2026_136",
+      "team_key": "maxima_roma",
+      "competition_id": "eurocup_2627",
+      "phase": "regular",
+      "date": "2026-12-09",
+      "time": "20:30",
+      "home": "Maxima Roma",
+      "away": "Turk Telekom Ankara",
+      "sh": 97,
+      "sa": 75,
+      "round": 9,
+      "sources": [
+        "eurocup_api"
+      ],
+      "external_id": "U2026_136",
+      "periods": [
+        [
+          23,
+          22
+        ],
+        [
+          33,
+          19
+        ],
+        [
+          27,
+          15
+        ],
+        [
+          14,
+          19
+        ]
       ]
     },
     {
       "id": "v07",
       "team_key": "virtus",
-      "competition_id": "b_naz_2526",
-      "phase": "regular",
-      "date": "2026-12-09",
-      "time": "20:30",
-      "home": "Virtus GVM Roma 1960",
-      "away": "Umana San Giobbe Chiusi",
-      "sh": 88,
-      "sa": 73,
-      "round": 14
-    },
-    {
-      "id": "v35_10",
-      "team_key": "virtus",
-      "competition_id": "b_naz_2526",
+      "competition_id": "b_naz_2627",
       "phase": "regular",
       "date": "2026-12-09",
       "time": "20:30",
@@ -1037,12 +1204,16 @@
       "away": "Umana San Giobbe Chiusi",
       "sh": 88,
       "sa": 73,
-      "round": 14
+      "round": 14,
+      "sources": [
+        "lnp_domino"
+      ],
+      "external_id": "ita3_b_523"
     },
     {
       "id": "l07",
       "team_key": "luiss",
-      "competition_id": "b_naz_2526",
+      "competition_id": "b_naz_2627",
       "phase": "regular",
       "date": "2026-12-11",
       "time": "20:00",
@@ -1050,41 +1221,85 @@
       "away": "Ristopro Fabriano",
       "sh": 61,
       "sa": 89,
-      "round": 14
+      "round": 13,
+      "sources": [
+        "lnp_domino"
+      ],
+      "external_id": "ita3_b_515"
     },
     {
-      "id": "l35_7",
-      "team_key": "luiss",
-      "competition_id": "b_naz_2526",
-      "phase": "regular",
-      "date": "2026-12-11",
-      "time": "20:00",
-      "home": "Luiss Roma",
-      "away": "Ristopro Fabriano",
-      "sh": 61,
-      "sa": 89,
-      "round": 14
-    },
-    {
-      "id": "bc_roma_spqr_lba_2026-12-13_napoli_baske",
+      "id": "bc_roma_spqr_lba_25441",
       "team_key": "bc_roma_spqr",
       "competition_id": "lba_2627",
       "phase": "regular",
-      "date": "2026-12-13",
-      "time": "20:00",
+      "date": "2026-12-12",
+      "time": "20:30",
       "home": "BC Roma SPQR",
       "away": "Napoli Basketball",
+      "sh": 69,
+      "sa": 79,
+      "round": 11,
+      "sources": [
+        "lba_api"
+      ],
+      "external_id": "25441"
+    },
+    {
+      "id": "maxima_roma_eurocup_U2026_149",
+      "team_key": "maxima_roma",
+      "competition_id": "eurocup_2627",
+      "phase": "regular",
+      "date": "2026-12-16",
+      "time": "20:30",
+      "home": "Maxima Roma",
+      "away": "La Laguna Tenerife",
+      "sh": 80,
+      "sa": 85,
+      "round": 10,
+      "sources": [
+        "eurocup_api"
+      ],
+      "external_id": "U2026_149",
+      "periods": [
+        [
+          20,
+          21
+        ],
+        [
+          25,
+          14
+        ],
+        [
+          21,
+          22
+        ],
+        [
+          14,
+          28
+        ]
+      ]
+    },
+    {
+      "id": "maxima_roma_lba_25452",
+      "team_key": "maxima_roma",
+      "competition_id": "lba_2627",
+      "phase": "regular",
+      "date": "2026-12-20",
+      "time": "12:00",
+      "home": "Maxima Roma",
+      "away": "Pallacanestro Trieste",
       "sh": null,
       "sa": null,
-      "game_num": 11,
+      "round": 12,
       "sources": [
-        "config_static"
-      ]
+        "lba_api"
+      ],
+      "external_id": "25452"
     },
     {
       "id": "l08",
       "team_key": "luiss",
-      "competition_id": "b_naz_2526",
+      "competition_id": "b_naz_2627",
       "phase": "regular",
       "date": "2026-12-21",
       "time": "20:00",
@@ -1092,7 +1307,28 @@
       "away": "Fabo Herons Montecatini",
       "sh": null,
       "sa": null,
-      "round": 17
+      "round": 15,
+      "sources": [
+        "lnp_domino"
+      ],
+      "external_id": "ita3_b_532"
+    },
+    {
+      "id": "bc_roma_spqr_eurocup_U2026_174",
+      "team_key": "bc_roma_spqr",
+      "competition_id": "eurocup_2627",
+      "phase": "regular",
+      "date": "2026-12-22",
+      "time": "21:00",
+      "home": "Roma Basketball",
+      "away": "Kids&Us Manresa",
+      "sh": null,
+      "sa": null,
+      "round": 11,
+      "sources": [
+        "eurocup_api"
+      ],
+      "external_id": "U2026_174"
     },
     {
       "id": "bc_roma_spqr_lba_2026-12-27_acqua_s.bern",
@@ -1100,33 +1336,74 @@
       "competition_id": "lba_2627",
       "phase": "regular",
       "date": "2026-12-27",
-      "time": "20:00",
+      "time": "12:00",
       "home": "BC Roma SPQR",
       "away": "Acqua S.Bernardo Cantù",
       "sh": null,
       "sa": null,
+      "round": 13,
       "game_num": 13,
       "sources": [
-        "config_static"
-      ]
+        "config_static",
+        "lba_api"
+      ],
+      "external_id": "25457"
+    },
+    {
+      "id": "maxima_roma_eurocup_U2026_182",
+      "team_key": "maxima_roma",
+      "competition_id": "eurocup_2627",
+      "phase": "regular",
+      "date": "2026-12-29",
+      "time": "20:30",
+      "home": "Maxima Roma",
+      "away": "Siauliai Basketball",
+      "sh": null,
+      "sa": null,
+      "round": 12,
+      "sources": [
+        "eurocup_api"
+      ],
+      "external_id": "U2026_182"
     },
     {
       "id": "v08",
       "team_key": "virtus",
-      "competition_id": "b_naz_2526",
+      "competition_id": "b_naz_2627",
       "phase": "regular",
       "date": "2026-12-30",
       "time": "20:30",
-      "home": "Virtus GVM Roma 1960",
+      "home": "Virtus Roma GVM",
       "away": "Luiss Roma",
       "sh": null,
       "sa": null,
-      "round": 18
+      "round": 16,
+      "sources": [
+        "lnp_domino"
+      ],
+      "external_id": "ita3_b_542"
+    },
+    {
+      "id": "maxima_roma_lba_25469",
+      "team_key": "maxima_roma",
+      "competition_id": "lba_2627",
+      "phase": "regular",
+      "date": "2027-01-02",
+      "time": "20:30",
+      "home": "Maxima Roma",
+      "away": "Longobardi Scafati Basket",
+      "sh": null,
+      "sa": null,
+      "round": 14,
+      "sources": [
+        "lba_api"
+      ],
+      "external_id": "25469"
     },
     {
       "id": "l09",
       "team_key": "luiss",
-      "competition_id": "b_naz_2526",
+      "competition_id": "b_naz_2627",
       "phase": "regular",
       "date": "2027-01-03",
       "time": "18:00",
@@ -1134,36 +1411,45 @@
       "away": "Basketball Club Lucca",
       "sh": null,
       "sa": null,
-      "round": 19
+      "round": 17,
+      "sources": [
+        "lnp_domino"
+      ],
+      "external_id": "ita3_b_551"
     },
     {
-      "id": "maxima_roma_lba_2027-01-03_longobardi_s",
-      "team_key": "maxima_roma",
-      "competition_id": "lba_2627",
+      "id": "bc_roma_spqr_eurocup_U2026_207",
+      "team_key": "bc_roma_spqr",
+      "competition_id": "eurocup_2627",
       "phase": "regular",
-      "date": "2027-01-03",
-      "time": "18:00",
-      "home": "Maxima Roma",
-      "away": "Longobardi Scafati Basket",
+      "date": "2027-01-06",
+      "time": "20:00",
+      "home": "Roma Basketball",
+      "away": "PAOK Thessaloniki",
       "sh": null,
       "sa": null,
-      "game_num": 14,
+      "round": 13,
       "sources": [
-        "config_static"
-      ]
+        "eurocup_api"
+      ],
+      "external_id": "U2026_207"
     },
     {
       "id": "v09",
       "team_key": "virtus",
-      "competition_id": "b_naz_2526",
+      "competition_id": "b_naz_2627",
       "phase": "regular",
       "date": "2027-01-09",
       "time": "20:00",
-      "home": "Virtus GVM Roma 1960",
+      "home": "Virtus Roma GVM",
       "away": "Liofilchem Roseto",
       "sh": null,
       "sa": null,
-      "round": 20
+      "round": 18,
+      "sources": [
+        "lnp_domino"
+      ],
+      "external_id": "ita3_b_559"
     },
     {
       "id": "bc_roma_spqr_lba_2027-01-10_armani_olimp",
@@ -1171,20 +1457,40 @@
       "competition_id": "lba_2627",
       "phase": "regular",
       "date": "2027-01-10",
-      "time": "20:00",
+      "time": "12:00",
       "home": "BC Roma SPQR",
       "away": "Armani Olimpia Milano",
       "sh": null,
       "sa": null,
+      "round": 15,
       "game_num": 15,
       "sources": [
-        "config_static"
-      ]
+        "config_static",
+        "lba_api"
+      ],
+      "external_id": "25473"
+    },
+    {
+      "id": "maxima_roma_eurocup_U2026_215",
+      "team_key": "maxima_roma",
+      "competition_id": "eurocup_2627",
+      "phase": "regular",
+      "date": "2027-01-12",
+      "time": "20:30",
+      "home": "Maxima Roma",
+      "away": "Skyliners Frankfurt",
+      "sh": null,
+      "sa": null,
+      "round": 14,
+      "sources": [
+        "eurocup_api"
+      ],
+      "external_id": "U2026_215"
     },
     {
       "id": "l10",
       "team_key": "luiss",
-      "competition_id": "b_naz_2526",
+      "competition_id": "b_naz_2627",
       "phase": "regular",
       "date": "2027-01-16",
       "time": "18:30",
@@ -1192,7 +1498,11 @@
       "away": "Consorzio Leonardo Dany Quarrata",
       "sh": null,
       "sa": null,
-      "round": 21
+      "round": 19,
+      "sources": [
+        "lnp_domino"
+      ],
+      "external_id": "ita3_b_568"
     },
     {
       "id": "maxima_roma_lba_2027-01-17_dolomiti_ene",
@@ -1200,41 +1510,52 @@
       "competition_id": "lba_2627",
       "phase": "regular",
       "date": "2027-01-17",
-      "time": "18:00",
+      "time": "18:30",
       "home": "Maxima Roma",
       "away": "Dolomiti Energia Trentino",
       "sh": null,
       "sa": null,
+      "round": 16,
       "game_num": 16,
       "sources": [
-        "config_static"
-      ]
+        "config_static",
+        "lba_api"
+      ],
+      "external_id": "25483"
     },
     {
       "id": "v10",
       "team_key": "virtus",
-      "competition_id": "b_naz_2526",
+      "competition_id": "b_naz_2627",
       "phase": "regular",
       "date": "2027-01-20",
       "time": "20:30",
-      "home": "Virtus GVM Roma 1960",
+      "home": "Virtus Roma GVM",
       "away": "OraSì Ravenna",
       "sh": null,
       "sa": null,
-      "round": 22
+      "round": 20,
+      "sources": [
+        "lnp_domino"
+      ],
+      "external_id": "ita3_b_577"
     },
     {
-      "id": "v11",
+      "id": "virtus_b_naz_2627_r21",
       "team_key": "virtus",
-      "competition_id": "b_naz_2526",
+      "competition_id": "b_naz_2627",
       "phase": "regular",
       "date": "2027-01-23",
       "time": "20:00",
-      "home": "Virtus GVM Roma 1960",
-      "away": "Pielle Livorno",
+      "home": "Virtus Roma GVM",
+      "away": "Verodol CBD Pielle Livorno",
       "sh": null,
       "sa": null,
-      "round": 23
+      "round": 21,
+      "sources": [
+        "lnp_domino"
+      ],
+      "external_id": "ita3_b_587"
     },
     {
       "id": "bc_roma_spqr_lba_2027-01-24_maxima_roma",
@@ -1242,20 +1563,23 @@
       "competition_id": "lba_2627",
       "phase": "regular",
       "date": "2027-01-24",
-      "time": "20:00",
+      "time": "16:00",
       "home": "BC Roma SPQR",
       "away": "Maxima Roma",
       "sh": null,
       "sa": null,
+      "round": 17,
       "game_num": 17,
       "sources": [
-        "config_static"
-      ]
+        "config_static",
+        "lba_api"
+      ],
+      "external_id": "25489"
     },
     {
       "id": "l11",
       "team_key": "luiss",
-      "competition_id": "b_naz_2526",
+      "competition_id": "b_naz_2627",
       "phase": "regular",
       "date": "2027-01-30",
       "time": "18:30",
@@ -1263,36 +1587,45 @@
       "away": "OraSì Ravenna",
       "sh": null,
       "sa": null,
-      "round": 24
+      "round": 22,
+      "sources": [
+        "lnp_domino"
+      ],
+      "external_id": "ita3_b_596"
     },
     {
-      "id": "maxima_roma_lba_2027-01-31_virtus_segaf",
+      "id": "maxima_roma_lba_25500",
       "team_key": "maxima_roma",
       "competition_id": "lba_2627",
       "phase": "regular",
       "date": "2027-01-31",
-      "time": "18:00",
+      "time": "15:30",
       "home": "Maxima Roma",
-      "away": "Virtus Segafredo Bologna",
+      "away": "Virtus Costa Bologna",
       "sh": null,
       "sa": null,
-      "game_num": 18,
+      "round": 18,
       "sources": [
-        "config_static"
-      ]
+        "lba_api"
+      ],
+      "external_id": "25500"
     },
     {
       "id": "v12",
       "team_key": "virtus",
-      "competition_id": "b_naz_2526",
+      "competition_id": "b_naz_2627",
       "phase": "regular",
       "date": "2027-02-06",
       "time": "20:00",
-      "home": "Virtus GVM Roma 1960",
+      "home": "Virtus Roma GVM",
       "away": "Basketball Club Lucca",
       "sh": null,
       "sa": null,
-      "round": 25
+      "round": 23,
+      "sources": [
+        "lnp_domino"
+      ],
+      "external_id": "ita3_b_604"
     },
     {
       "id": "bc_roma_spqr_lba_2027-02-07_pallacanestr",
@@ -1305,15 +1638,18 @@
       "away": "Pallacanestro Trieste",
       "sh": null,
       "sa": null,
+      "round": 19,
       "game_num": 19,
       "sources": [
-        "config_static"
-      ]
+        "config_static",
+        "lba_api"
+      ],
+      "external_id": "25505"
     },
     {
       "id": "l12",
       "team_key": "luiss",
-      "competition_id": "b_naz_2526",
+      "competition_id": "b_naz_2627",
       "phase": "regular",
       "date": "2027-02-13",
       "time": "18:30",
@@ -1321,7 +1657,11 @@
       "away": "Consultinvest Loreto Pesaro",
       "sh": null,
       "sa": null,
-      "round": 26
+      "round": 24,
+      "sources": [
+        "lnp_domino"
+      ],
+      "external_id": "ita3_b_614"
     },
     {
       "id": "maxima_roma_lba_2027-02-14_armani_olimp",
@@ -1329,46 +1669,40 @@
       "competition_id": "lba_2627",
       "phase": "regular",
       "date": "2027-02-14",
-      "time": "18:00",
+      "time": "20:00",
       "home": "Maxima Roma",
       "away": "Armani Olimpia Milano",
       "sh": null,
       "sa": null,
+      "round": 20,
       "game_num": 20,
       "sources": [
-        "config_static"
-      ]
-    },
-    {
-      "id": "v13",
-      "team_key": "virtus",
-      "competition_id": "b_naz_2526",
-      "phase": "regular",
-      "date": "2027-02-20",
-      "time": "20:00",
-      "home": "Virtus GVM Roma 1960",
-      "away": "Mens Sana Basketball Siena",
-      "sh": null,
-      "sa": null,
-      "round": 27
+        "config_static",
+        "lba_api"
+      ],
+      "external_id": "25517"
     },
     {
       "id": "v25",
       "team_key": "virtus",
-      "competition_id": "b_naz_2526",
+      "competition_id": "b_naz_2627",
       "phase": "regular",
       "date": "2027-02-20",
       "time": "20:00",
-      "home": "Virtus GVM Roma 1960",
+      "home": "Virtus Roma GVM",
       "away": "Sendero Mens Sana Siena",
       "sh": null,
       "sa": null,
-      "round": 27
+      "round": 25,
+      "sources": [
+        "lnp_domino"
+      ],
+      "external_id": "ita3_b_623"
     },
     {
       "id": "l13",
       "team_key": "luiss",
-      "competition_id": "b_naz_2526",
+      "competition_id": "b_naz_2627",
       "phase": "regular",
       "date": "2027-02-27",
       "time": "18:30",
@@ -1376,20 +1710,28 @@
       "away": "Solbat Golfo Piombino",
       "sh": null,
       "sa": null,
-      "round": 28
+      "round": 26,
+      "sources": [
+        "lnp_domino"
+      ],
+      "external_id": "ita3_b_631"
     },
     {
       "id": "v14",
       "team_key": "virtus",
-      "competition_id": "b_naz_2526",
+      "competition_id": "b_naz_2627",
       "phase": "regular",
       "date": "2027-03-06",
       "time": "20:00",
-      "home": "Virtus GVM Roma 1960",
+      "home": "Virtus Roma GVM",
       "away": "Consorzio Leonardo Dany Quarrata",
       "sh": null,
       "sa": null,
-      "round": 29
+      "round": 27,
+      "sources": [
+        "lnp_domino"
+      ],
+      "external_id": "ita3_b_642"
     },
     {
       "id": "bc_roma_spqr_lba_2027-03-07_nutribullet_",
@@ -1402,60 +1744,71 @@
       "away": "Nutribullet Treviso Basket",
       "sh": null,
       "sa": null,
+      "round": 21,
       "game_num": 21,
       "sources": [
-        "config_static"
-      ]
+        "config_static",
+        "lba_api"
+      ],
+      "external_id": "25521"
     },
     {
-      "id": "maxima_roma_lba_2027-03-07_tezenis_vero",
+      "id": "maxima_roma_lba_25534",
       "team_key": "maxima_roma",
       "competition_id": "lba_2627",
       "phase": "regular",
-      "date": "2027-03-07",
-      "time": "18:00",
+      "date": "2027-03-14",
+      "time": "20:00",
       "home": "Maxima Roma",
-      "away": "Tezenis Verona",
+      "away": "UNA Hotels Reggio Emilia",
       "sh": null,
       "sa": null,
-      "game_num": 22,
+      "round": 22,
+      "tentative": true,
       "sources": [
-        "config_static"
-      ]
+        "lba_api"
+      ],
+      "external_id": "25534"
     },
     {
-      "id": "l14",
+      "id": "luiss_b_naz_2627_r28",
       "team_key": "luiss",
-      "competition_id": "b_naz_2526",
+      "competition_id": "b_naz_2627",
       "phase": "regular",
       "date": "2027-03-20",
       "time": "18:30",
       "home": "Luiss Roma",
-      "away": "Virtus GVM Roma 1960",
+      "away": "Virtus Roma GVM",
       "sh": null,
       "sa": null,
-      "round": 30
+      "round": 28,
+      "sources": [
+        "lnp_domino"
+      ],
+      "external_id": "ita3_b_648"
     },
     {
-      "id": "bc_roma_spqr_lba_2027-03-21_virtus_segaf",
+      "id": "bc_roma_spqr_lba_25536",
       "team_key": "bc_roma_spqr",
       "competition_id": "lba_2627",
       "phase": "regular",
       "date": "2027-03-21",
       "time": "20:00",
       "home": "BC Roma SPQR",
-      "away": "Virtus Segafredo Bologna",
+      "away": "Virtus Costa Bologna",
       "sh": null,
       "sa": null,
-      "game_num": 23,
+      "round": 23,
+      "tentative": true,
       "sources": [
-        "config_static"
-      ]
+        "lba_api"
+      ],
+      "external_id": "25536"
     },
     {
       "id": "l15",
       "team_key": "luiss",
-      "competition_id": "b_naz_2526",
+      "competition_id": "b_naz_2627",
       "phase": "regular",
       "date": "2027-03-27",
       "time": "18:30",
@@ -1463,70 +1816,69 @@
       "away": "Allianz Pazienza Cestistica San Severo",
       "sh": null,
       "sa": null,
-      "round": 31
+      "round": 29,
+      "sources": [
+        "lnp_domino"
+      ],
+      "external_id": "ita3_b_660"
     },
     {
-      "id": "maxima_roma_lba_2027-03-27_apu_old_wild",
+      "id": "maxima_roma_lba_25548",
       "team_key": "maxima_roma",
       "competition_id": "lba_2627",
       "phase": "regular",
       "date": "2027-03-27",
-      "time": "18:00",
+      "time": "20:00",
       "home": "Maxima Roma",
-      "away": "APU Old Wild West Udine",
+      "away": "Tezenis Verona",
       "sh": null,
       "sa": null,
-      "game_num": 24,
+      "round": 24,
+      "tentative": true,
       "sources": [
-        "config_static"
-      ]
+        "lba_api"
+      ],
+      "external_id": "25548"
     },
     {
       "id": "v15",
       "team_key": "virtus",
-      "competition_id": "b_naz_2526",
+      "competition_id": "b_naz_2627",
       "phase": "regular",
       "date": "2027-04-03",
       "time": "20:00",
-      "home": "Virtus GVM Roma 1960",
+      "home": "Virtus Roma GVM",
       "away": "Tema Sinergie Faenza",
       "sh": null,
       "sa": null,
-      "round": 32
+      "round": 30,
+      "sources": [
+        "lnp_domino"
+      ],
+      "external_id": "ita3_b_666"
     },
     {
-      "id": "maxima_roma_lba_2027-04-04_pallacanestr",
+      "id": "maxima_roma_lba_25557",
       "team_key": "maxima_roma",
       "competition_id": "lba_2627",
       "phase": "regular",
       "date": "2027-04-04",
-      "time": "18:00",
-      "home": "Maxima Roma",
-      "away": "Pallacanestro Trieste",
-      "sh": null,
-      "sa": null,
-      "game_num": 25,
-      "sources": [
-        "config_static"
-      ]
-    },
-    {
-      "id": "l16",
-      "team_key": "luiss",
-      "competition_id": "b_naz_2526",
-      "phase": "regular",
-      "date": "2027-04-07",
       "time": "20:00",
-      "home": "Luiss Roma",
-      "away": "Mens Sana Basketball Siena",
+      "home": "Maxima Roma",
+      "away": "Bertram Derthona Tortona",
       "sh": null,
       "sa": null,
-      "round": 33
+      "round": 25,
+      "tentative": true,
+      "sources": [
+        "lba_api"
+      ],
+      "external_id": "25557"
     },
     {
       "id": "l31",
       "team_key": "luiss",
-      "competition_id": "b_naz_2526",
+      "competition_id": "b_naz_2627",
       "phase": "regular",
       "date": "2027-04-07",
       "time": "20:00",
@@ -1534,20 +1886,28 @@
       "away": "Sendero Mens Sana Siena",
       "sh": null,
       "sa": null,
-      "round": 33
+      "round": 31,
+      "sources": [
+        "lnp_domino"
+      ],
+      "external_id": "ita3_b_677"
     },
     {
       "id": "v16",
       "team_key": "virtus",
-      "competition_id": "b_naz_2526",
+      "competition_id": "b_naz_2627",
       "phase": "regular",
       "date": "2027-04-10",
       "time": "20:00",
-      "home": "Virtus GVM Roma 1960",
+      "home": "Virtus Roma GVM",
       "away": "Solbat Golfo Piombino",
       "sh": null,
       "sa": null,
-      "round": 34
+      "round": 32,
+      "sources": [
+        "lnp_domino"
+      ],
+      "external_id": "ita3_b_685"
     },
     {
       "id": "bc_roma_spqr_lba_2027-04-11_una_hotels_r",
@@ -1560,15 +1920,18 @@
       "away": "UNA Hotels Reggio Emilia",
       "sh": null,
       "sa": null,
+      "round": 26,
       "game_num": 26,
       "sources": [
-        "config_static"
-      ]
+        "config_static",
+        "lba_api"
+      ],
+      "external_id": "25561"
     },
     {
       "id": "l17",
       "team_key": "luiss",
-      "competition_id": "b_naz_2526",
+      "competition_id": "b_naz_2627",
       "phase": "regular",
       "date": "2027-04-17",
       "time": "18:30",
@@ -1576,23 +1939,29 @@
       "away": "Felice Scandone Avellino",
       "sh": null,
       "sa": null,
-      "round": 35
+      "round": 33,
+      "sources": [
+        "lnp_domino"
+      ],
+      "external_id": "ita3_b_695"
     },
     {
-      "id": "maxima_roma_lba_2027-04-18_napoli_baske",
+      "id": "maxima_roma_lba_25572",
       "team_key": "maxima_roma",
       "competition_id": "lba_2627",
       "phase": "regular",
       "date": "2027-04-18",
-      "time": "18:00",
+      "time": "20:00",
       "home": "Maxima Roma",
-      "away": "Napoli Basketball",
+      "away": "Umana Reyer Venezia",
       "sh": null,
       "sa": null,
-      "game_num": 27,
+      "round": 27,
+      "tentative": true,
       "sources": [
-        "config_static"
-      ]
+        "lba_api"
+      ],
+      "external_id": "25572"
     },
     {
       "id": "bc_roma_spqr_lba_2027-04-25_openjobmetis",
@@ -1605,23 +1974,30 @@
       "away": "Openjobmetis Varese",
       "sh": null,
       "sa": null,
+      "round": 28,
       "game_num": 28,
       "sources": [
-        "config_static"
-      ]
+        "config_static",
+        "lba_api"
+      ],
+      "external_id": "25577"
     },
     {
       "id": "v17",
       "team_key": "virtus",
-      "competition_id": "b_naz_2526",
+      "competition_id": "b_naz_2627",
       "phase": "regular",
       "date": "2027-04-25",
       "time": "18:00",
-      "home": "Virtus GVM Roma 1960",
+      "home": "Virtus Roma GVM",
       "away": "Ristopro Fabriano",
       "sh": null,
       "sa": null,
-      "round": 36
+      "round": 34,
+      "sources": [
+        "lnp_domino"
+      ],
+      "external_id": "ita3_b_703"
     },
     {
       "id": "maxima_roma_lba_2027-05-02_openjobmetis",
@@ -1629,15 +2005,18 @@
       "competition_id": "lba_2627",
       "phase": "regular",
       "date": "2027-05-02",
-      "time": "18:00",
+      "time": "20:00",
       "home": "Maxima Roma",
       "away": "Openjobmetis Varese",
       "sh": null,
       "sa": null,
+      "round": 29,
       "game_num": 29,
       "sources": [
-        "config_static"
-      ]
+        "config_static",
+        "lba_api"
+      ],
+      "external_id": "25588"
     },
     {
       "id": "bc_roma_spqr_lba_2027-05-09_apu_old_wild",
@@ -1650,23 +2029,13 @@
       "away": "APU Old Wild West Udine",
       "sh": null,
       "sa": null,
+      "round": 30,
       "game_num": 30,
       "sources": [
-        "config_static"
-      ]
-    },
-    {
-      "id": "l35_8",
-      "team_key": "luiss",
-      "competition_id": "b_naz_2526",
-      "phase": "regular",
-      "date": "2027-12-21",
-      "time": "20:00",
-      "home": "Luiss Roma",
-      "away": "Fabo Herons Montecatini",
-      "sh": null,
-      "sa": null,
-      "round": 35
+        "config_static",
+        "lba_api"
+      ],
+      "external_id": "25593"
     }
   ],
   "standings": {
@@ -1677,22 +2046,68 @@
       "l": 3
     },
     "luiss": {
-      "pos": 16,
+      "pos": 17,
       "pts": 8,
       "w": 4,
       "l": 10
     },
     "bc_roma_spqr": {
-      "pos": 0,
-      "pts": 0,
-      "w": 0,
-      "l": 0
+      "pos": 13,
+      "pts": 6,
+      "w": 3,
+      "l": 8
     },
     "maxima_roma": {
-      "pos": 0,
-      "pts": 0,
-      "w": 0,
-      "l": 0
+      "pos": 5,
+      "pts": 14,
+      "w": 7,
+      "l": 4
+    }
+  },
+  "standings_by_competition": {
+    "virtus": {
+      "b_naz_2627": {
+        "pos": 1,
+        "pts": 22,
+        "w": 11,
+        "l": 3
+      }
+    },
+    "luiss": {
+      "b_naz_2627": {
+        "pos": 17,
+        "pts": 8,
+        "w": 4,
+        "l": 10
+      }
+    },
+    "bc_roma_spqr": {
+      "lba_2627": {
+        "pos": 13,
+        "pts": 6,
+        "w": 3,
+        "l": 8
+      },
+      "eurocup_2627": {
+        "pos": 6,
+        "pts": 8,
+        "w": 4,
+        "l": 6
+      }
+    },
+    "maxima_roma": {
+      "lba_2627": {
+        "pos": 5,
+        "pts": 14,
+        "w": 7,
+        "l": 4
+      },
+      "eurocup_2627": {
+        "pos": 4,
+        "pts": 10,
+        "w": 5,
+        "l": 5
+      }
     }
   }
 }
