@@ -42,7 +42,11 @@ Da rispettare SEMPRE:
 
 ---
 
-## 3. Stato corrente (05/08/2026)
+## 3. Stato corrente (18/12/2026)
+
+> **Fase 4 + 6 + 6b + 7 completate 18/12/2026 (v9.1).** v9 unico sistema stateful su `data-v9.json`; workflow senza legacy/cleanup/`continue-on-error`; validazione anti-corruzione prima del salvataggio. Fetcher live verificati: LNP regular+classifica via API Domino (`lnpstat.domino.it`, league `ita3_b`), LBA via `legabasket.it/api/teams/get-team-schedules` (BC Roma 1761, Maxima 1762), EuroCup via `api-live.euroleague.net` (BCR Gruppo D, MRO Gruppo B), coppe via `coppe.py` (Final Eight Torino 18-21/02/2027 id competizione LBA 606, gare non ancora pubblicate; Coppa LNP Final Four 12-14/03/2027, pagina evento non ancora pubblicata). Standings per competizione in `standings_by_competition`. Test offline in `tests/test_backend.py`. Le sezioni sotto restano come storia/architettura; dove contraddicono questo blocco, prevale questo blocco.
+
+### Stato precedente (05/08/2026)
 
 ### Cosa gira in produzione
 
