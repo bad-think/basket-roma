@@ -8,7 +8,7 @@ State è il contenitore di tutti i dati dinamici:
 
 Responsabilità:
 1. Caricare config (Season) da config/seasons/{season}.json
-2. Caricare state da data.json (con backward compat v8.9)
+2. Caricare state da data-v9.json (stateful, Fase 4); data.json legacy solo migrazione
 3. Applicare match_id_overrides da config (Fase 2.3a→b transition)
 4. Mergeare nuovi match preservando dati esistenti (sh/sa non null)
 5. Salvare in formato v8.9 (legacy) e/o v9.0 (nativo)
@@ -29,7 +29,8 @@ class State:
     """Stato dinamico del sistema: partite + classifiche + metadata."""
     season: Season                                # config statica della stagione
     matches: list[Match] = field(default_factory=list)
-    standings: dict[str, Standing] = field(default_factory=dict)  # team_key → Standing
+    standings: dict[str, Standing] = field(default_factory=dict)  # team_key → Standing (campionato)
+    standings_by_competition: dict[str, dict[str, Standing]] = field(default_factory=dict)
     last_updated: str = ""                        # ISO datetime
 
     # ------------------------------------------------------------------
@@ -57,6 +58,7 @@ class State:
         data_path = Path(data_path)
         matches: list[Match] = []
         standings: dict[str, Standing] = {}
+        standings_by_competition: dict[str, dict[str, Standing]] = {}
         last_updated = ""
 
         if data_path.exists():
@@ -74,17 +76,42 @@ class State:
             for team_key, s_dict in (data.get("standings") or {}).items():
                 if isinstance(s_dict, dict):
                     standings[team_key] = Standing.from_dict(s_dict)
+            for team_key, comps in (data.get("standings_by_competition") or {}).items():
+                if isinstance(comps, dict):
+                    standings_by_competition[team_key] = {
+                        cid: Standing.from_dict(sd) for cid, sd in comps.items()
+                        if isinstance(sd, dict)}
 
             last_updated = data.get("last_updated", "")
 
-            # Se data.json ha series_closed (v8.9.2 layout), arricchisce season
-            # — utile durante la transizione finché data.json contiene anche config
-            legacy_series_closed = (data.get("config") or {}).get("series_closed", [])
-            if legacy_series_closed and not season.series_closed:
-                from .models import SeriesClosed
-                season.series_closed = [
-                    SeriesClosed.from_dict(s) for s in legacy_series_closed
-                ]
+            # Stagione diversa: non importare match/standings di un'altra stagione.
+            data_season = data.get("season", "")
+            if data_season and data_season != season.season:
+                print(f"⚠️  Data season {data_season} != config {season.season}: state vuoto")
+                matches, standings, standings_by_competition = [], {}, {}
+            else:
+                # Correggi competition_id legacy/errati (es. b_naz_2526 in 2026-27):
+                # assegna la prima competition del team coerente con la fase.
+                comp_by_team = {t.key: t.active_competitions for t in season.teams}
+                valid_ids = {c.id for t in season.teams for c in t.active_competitions}
+                for m in matches:
+                    if m.competition_id not in valid_ids:
+                        comps = comp_by_team.get(m.team_key, [])
+                        chosen = next((c for c in comps if m.phase in c.phases), comps[0] if comps else None)
+                        if chosen:
+                            m.competition_id = chosen.id
+                # Dedup: stessa gara (team, competition, phase, date, away norm).
+                # Preferisci entry con score, poi con external_id, poi più sources.
+                best: dict[tuple, Match] = {}
+                for m in matches:
+                    key = (m.team_key, m.competition_id, m.phase, m.date, _normalize(m.away))
+                    cur = best.get(key)
+                    rank = (m.sh is not None, bool(m.external_id), len(m.sources), bool(m.periods))
+                    if cur is None or rank > (cur.sh is not None, bool(cur.external_id), len(cur.sources), bool(cur.periods)):
+                        best[key] = m
+                if len(best) < len(matches):
+                    print(f"🧹 Dedup state: {len(matches)-len(best)} duplicati rimossi")
+                matches = list(best.values())
 
         # 3. Applica match_id_overrides (Fase 2.3a→b transition)
         # Popola external_id su Match esistenti quando il config specifica un mapping.
@@ -98,6 +125,7 @@ class State:
             season=season,
             matches=matches,
             standings=standings,
+            standings_by_competition=standings_by_competition,
             last_updated=last_updated,
         )
 
@@ -116,6 +144,9 @@ class State:
             "config": self.season.to_dict(),
             "matches": [m.to_dict() for m in self._sorted_matches()],
             "standings": {k: v.to_dict() for k, v in self.standings.items()},
+            "standings_by_competition": {
+                tk: {cid: v.to_dict() for cid, v in comps.items()}
+                for tk, comps in self.standings_by_competition.items()},
         }
         with open(path, "w", encoding="utf-8") as f:
             json.dump(payload, f, indent=2, ensure_ascii=False)
@@ -202,14 +233,23 @@ class State:
         return changed
 
     def _find_match_index(self, m: Match) -> int | None:
-        """Trova indice di match esistente per (team_key, date, away normalizzato)."""
+        """Match esistente: id, external_id, poi (team, comp, phase, away, round/date)."""
+        for i, em in enumerate(self.matches):
+            if em.id == m.id:
+                return i
+        if m.external_id:
+            for i, em in enumerate(self.matches):
+                if em.external_id == m.external_id and em.team_key == m.team_key:
+                    return i
         away_n = _normalize(m.away)
         for i, em in enumerate(self.matches):
-            if em.team_key != m.team_key:
+            if (em.team_key, em.competition_id, em.phase) != (m.team_key, m.competition_id, m.phase):
                 continue
-            if em.date != m.date:
+            if _normalize(em.away) != away_n:
                 continue
-            if _normalize(em.away) == away_n:
+            if m.round is not None and em.round == m.round:
+                return i
+            if em.date == m.date:
                 return i
         return None
 
@@ -217,6 +257,13 @@ class State:
     def _update_match(existing: Match, new: Match) -> bool:
         """Aggiorna existing con campi non-None di new. Ritorna True se cambiato."""
         changed = False
+        # Campi anagrafici: la fonte fresca vince (date/orari possono slittare)
+        for attr in ("date", "home", "away"):
+            val = getattr(new, attr)
+            if val and val != getattr(existing, attr):
+                setattr(existing, attr, val); changed = True
+        if new.round is not None and new.round != existing.round:
+            existing.round = new.round; changed = True
         # Score: aggiorna solo se nuovo non è None e diverso
         if new.sh is not None and new.sh != existing.sh:
             existing.sh = new.sh
@@ -245,11 +292,11 @@ class State:
             existing.game_num = new.game_num
             changed = True
         # external_id: imposta se nuovo specificato e esistente vuoto
-        if new.external_id and not existing.external_id:
+        if new.external_id and new.external_id != existing.external_id:
             existing.external_id = new.external_id
             changed = True
-        # Periods: imposta se esistente vuoto
-        if new.periods and not existing.periods:
+        # Periods: aggiorna se nuovi presenti e diversi
+        if new.periods and new.periods != existing.periods:
             existing.periods = new.periods
             changed = True
         return changed
@@ -260,6 +307,23 @@ class State:
     def _sorted_matches(self) -> list[Match]:
         """Match ordinati per data, poi team_key (deterministico)."""
         return sorted(self.matches, key=lambda m: (m.date, m.team_key, m.id))
+
+    def prune_stale_regular(self, team_key: str, competition_id: str,
+                            fresh: list[Match]) -> int:
+        """Rimuove gare regular obsolete non più nella schedule fresca completa.
+
+        Applicata solo con schedule fresca sostanziosa (>=10 gare): elimina
+        duplicati legacy con date errate che il merge non può riconciliare.
+        """
+        if len(fresh) < 10:
+            return 0
+        keep = {(m.date, _normalize(m.away)) for m in fresh}
+        before = len(self.matches)
+        self.matches = [m for m in self.matches if not (
+            m.team_key == team_key and m.competition_id == competition_id
+            and m.phase == "regular"
+            and (m.date, _normalize(m.away)) not in keep)]
+        return before - len(self.matches)
 
     def matches_for_team(self, team_key: str) -> list[Match]:
         return [m for m in self.matches if m.team_key == team_key]
