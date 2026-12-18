@@ -17,8 +17,8 @@ const STATIC_ASSETS = [
   './icon-512.png',
   './assets/virtus-roma.png',
   './assets/luiss-roma.png',
-  './assets/bc-roma.png',
-  './assets/maxima-roma.png'
+  './assets/bc-roma.svg',
+  './assets/maxima-roma.svg'
 ];
 
 // ── INSTALL: pre-cache asset statici ─────────────────────────
