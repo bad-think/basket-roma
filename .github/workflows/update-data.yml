@@ -38,50 +38,16 @@ jobs:
         with:
           python-version: '3.11'
 
-      # STEP 1: v8.9 (legacy)
-      - name: Esegui aggiornamento dati (v8.9 legacy)
-        run: python scripts/update_data.py
-
-      # ──────────────────────────────────────────────────────────────────
-      # STEP 1bis: cleanup partite spurie v9 deducer.
-      # Il deducer Fase 2.2 di v9 ha un bug che assegna date errate alle
-      # partite Finale dedotte (es. 8/5 invece di 8/6, off-by-one-month).
-      # Quando --write-legacy era abilitato, queste finivano in data.json
-      # con id "v_po_f_g*". Dopo il rollback, v8.9 non le elimina (non
-      # essendo sue) e restano in data.json corrompendo il frontend.
-      #
-      # Questo step rimuove le partite con id che inizia per "v_po_f_g"
-      # da data.json. Idempotente: no-op se non ne trova.
-      # Permanente come safety net finché il deducer non viene fixato.
-      # ──────────────────────────────────────────────────────────────────
-      - name: Cleanup partite spurie v9 deducer
-        run: |
-          python3 << 'PYEOF'
-          import json
-          with open('data.json') as f:
-              d = json.load(f)
-          before = len(d['matches'])
-          # Rimuovi tutte le partite con id che inizia per "v_po_f_g"
-          # (artefatti del deducer v9 Fase 2.2 con date errate)
-          d['matches'] = [m for m in d['matches']
-                          if not str(m.get('id', '')).startswith('v_po_f_g')]
-          after = len(d['matches'])
-          if after < before:
-              with open('data.json', 'w', encoding='utf-8') as f:
-                  json.dump(d, f, indent=2, ensure_ascii=False)
-              print(f'🧹 Cleanup: rimosse {before - after} partite spurie v9 deducer')
-          else:
-              print('✅ Cleanup: nessuna partita spuria, data.json già pulito')
-          PYEOF
-
-      # STEP 2: arricchimento v9 (solo data-v9.json, NO --write-legacy)
-      - name: Esegui arricchimento v9 (solo data-v9.json)
-        continue-on-error: true
+      # Fase 4 cutover (18/12/2026): v9 unico sistema, stateful su data-v9.json.
+      # Niente step legacy v8.9, niente cleanup, niente continue-on-error:
+      # se main.py fallisce o la validazione anti-corruzione blocca il salvataggio,
+      # il workflow fallisce visibilmente e freshness-check alerta.
+      - name: Esegui aggiornamento dati (v9)
         run: python scripts/main.py --out-v9 data-v9.json
 
       - name: Commit e push se ci sono modifiche
         run: |
           git config user.name "Roma Basket Bot"
           git config user.email "bot@romabasket.app"
-          git add data.json data-v9.json
+          git add data-v9.json
           git diff --staged --quiet && echo "Nessuna modifica" || (git commit -m "🏀 Aggiornamento dati $(date +'%d/%m/%Y %H:%M')" && git push)
