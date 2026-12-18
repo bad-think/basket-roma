@@ -445,6 +445,7 @@ header{
   display:flex;align-items:center;justify-content:center;
 }
 .gc-crest img{height:30px;display:block}
+.crest-fallback{font-family:'Archivo Black',sans-serif;font-size:12px;color:var(--black);min-width:30px;text-align:center}
 .gc-info{flex:1;min-width:0}
 .gc-home{
   font-family:'Archivo Black',sans-serif;
@@ -1077,8 +1078,8 @@ const VENUES = {
 };
 
 const SOURCES = [
-  {name:'Calendario ufficiale LNP',meta:'PDF Girone B 2025-26',url:'https://static.legapallacanestro.com/sites/default/files/editor/calendario_b_nazionale_gir._b_2025-26.pdf'},
-  {name:'Formula campionato LNP',meta:'Serie B Nazionale 2025-26',url:'https://www.legapallacanestro.com/formula-serie-b-nazionale-2025-26'},
+  {name:'Lega Nazionale Pallacanestro',meta:'Serie B Nazionale — calendario e risultati',url:'https://www.legapallacanestro.com/serie-b'},
+  {name:'Lega Basket Serie A',meta:'BC Roma e Maxima Roma — calendario e classifica',url:'https://www.legabasket.it/'},
   {name:'Risultati e classifiche',meta:'pianetabasket.com — Girone B',url:'https://www.pianetabasket.com/serie-b/'},
   {name:'Virtus GVM Roma 1960',meta:'Sito ufficiale squadra',url:'https://www.virtusroma1960.it'},
   {name:'LUISS Basketball',meta:'Sito ufficiale squadra',url:'https://www.luissbasket.it'},
@@ -1096,6 +1097,14 @@ const TEAM_LABEL = {
   bc_roma_spqr:'BC Roma SPQR',
   maxima_roma: 'Maxima Roma'
 };
+// Crest con fallback: se il logo manca/404 mostra le iniziali squadra.
+function crestImg(team) {
+  const ini = {virtus:'VIR',luiss:'LUI',bc_roma_spqr:'BCR',maxima_roma:'MAX'}[team]
+    || String(team||'?').slice(0,3).toUpperCase();
+  const src = TEAM_LOGO[team];
+  if (!src) return `<span class="crest-fallback">${ini}</span>`;
+  return `<img src="${src}" alt="" onerror="this.outerHTML='<span class=&quot;crest-fallback&quot;>${ini}</span>'"/>`;
+}
 
 // ============================================================
 // STATE - SISTEMA ANTI-CANCELLAZIONE PARTITE
@@ -1365,7 +1374,7 @@ function doRefresh(manual) {
     setBadge('wait','<span class="live-dot"></span>SYNC');
     document.getElementById('refreshBtn').classList.add('spin');
   }
-  fetch('data-v9.json?v=' + Date.now(), {cache:'no-store'})
+  fetch('data-v9.json', {cache:'no-cache'})
     .then(r => r.ok ? r.json() : Promise.reject('404'))
     .then(rawData => {
       const data = adaptV9ToLegacy(rawData);
@@ -1653,8 +1662,11 @@ let SEASON_SHORT = '2526';
 // Costruisce l'URL del tabellino LNP da un external_id.
 // es. "ita3_b_ply_90" → phase_id "ita3_b_ply" →
 //   https://www.legapallacanestro.com/wp/match/ita3_b_ply_90/ita3_b_ply/x2526/tabellino
-function tabellinoUrl(extId) {
-  if (!extId) return null;
+function tabellinoUrl(extId, competitionId) {
+  // Solo competizioni LNP (Serie B/A2): external_id LBA (numerico) ed
+  // EuroCup (U2026_N) non hanno tabellino su legapallacanestro.com.
+  if (!extId || !/^(b_naz|a2)_/.test(competitionId || '')) return null;
+  if (!/^ita[23]_/.test(String(extId))) return null;
   const m = String(extId).match(/^(.+?)_\d+$/);
   if (!m) return null;
   const phaseId = m[1];
@@ -1686,7 +1698,7 @@ function renderCard(m, idx, isPastCard) {
   if (m.sh!=null && m.sa!=null) {
     const win = m.sh>m.sa;
     const pl = periodsLine(m.periods);
-    const turl = tabellinoUrl(m.external_id);
+    const turl = tabellinoUrl(m.external_id, m.competition_id);
     const extra = (pl || turl) ? `<div class="gc-score-meta">${pl ? `<span class="gc-periods">${escHtml(pl)}</span>` : ''}${turl ? `<a class="gc-boxlink" href="${escHtml(turl)}" target="_blank" rel="noopener">TABELLINO ↗</a>` : ''}</div>` : '';
     rightSide = `<div class="gc-right">
       <div class="gc-score">
@@ -1718,7 +1730,7 @@ function renderCard(m, idx, isPastCard) {
       <span class="gc-time">${escHtml(topRight)}</span>
     </div>
     <div class="gc-body">
-      <div class="gc-crest"><img src="${TEAM_LOGO[m.team]}" alt=""/></div>
+      <div class="gc-crest">${crestImg(m.team)}</div>
       <div class="gc-info">
         <div class="gc-home ${tcls}">${escHtml(m.home).toUpperCase()}</div>
         <div class="gc-vs">VS · ${escHtml(m.away).toUpperCase()}</div>
@@ -2015,7 +2027,7 @@ function renderPost() {
     const tl = TEAM_LABEL[team] || (team==='virtus'?'Virtus GVM Roma':'LUISS Roma');
     return `<div class="psteam">
       <div class="pst-head">
-        <div class="pst-crest"><img src="${TEAM_LOGO[team]}" alt=""/></div>
+        <div class="pst-crest">${crestImg(team)}</div>
         <div class="pst-name">${escHtml(tl.toUpperCase())}</div>
       </div>
       <div class="psstatus ${s.cls}">${s.lbl}</div>
@@ -2029,6 +2041,21 @@ function renderPost() {
     </div>`;
   };
 
+  // Date post-season dai dati correnti: se il bracket 2026-27 non e'
+  // ancora pubblicato (nessuna gara playoff/playin in data-v9.json),
+  // stato vuoto pulito, niente date della stagione precedente.
+  const postMatches = matches.filter(m => ['playoff','playin','playout'].includes(m.phase));
+  const rangeTxt = list => {
+    if (!list.length) return null;
+    const ds = list.map(m => m.date).sort();
+    const f = d => fmtUpper(d);
+    return ds[0] === ds[ds.length-1] ? f(ds[0]) : `${f(ds[0])} → ${f(ds[ds.length-1])}`;
+  };
+  const playoffDates = rangeTxt(postMatches.filter(m => m.phase === 'playoff'));
+  const playinDates  = rangeTxt(postMatches.filter(m => m.phase === 'playin'));
+  const bracketNote = postMatches.length ? '' :
+    `<div class="psrow">🗓 <em>BRACKET E DATE POST-SEASON ${seasonLbl} NON ANCORA PUBBLICATI — COMPARIRANNO QUI APPENA LNP LI RILASCIA</em></div>`;
+
   const toggle = `onclick="this.parentElement.classList.toggle('open')"`;
 
   return `<div class="post-wrap">
@@ -2039,12 +2066,12 @@ function renderPost() {
       <div class="pshead" ${toggle}>
         <div class="pshead-left">
           <div class="pstitle">★ PLAYOFF</div>
-          <div class="psdates">8 MAG → 21 GIU 2026</div>
+          <div class="psdates">${playoffDates || 'DATE DA DEFINIRE'}</div>
         </div>
         <span class="pschev">▼</span>
       </div>
       <div class="psbody">
-        <div class="psrow">📅 <em>QUARTI 8-18 MAG · SEMI 21-31 MAG · FINALI 8-18 GIU · SPAREGGIO 21 GIU</em></div>
+        ${bracketNote}
         <div class="psrow">🏀 <em>BEST OF 5 — CASA-CASA-FUORI-FUORI-CASA</em></div>
         <div class="ps-divider"></div>
         ${teamBlock('virtus', vs, vStats)}
@@ -2057,12 +2084,11 @@ function renderPost() {
       <div class="pshead" ${toggle}>
         <div class="pshead-left">
           <div class="pstitle">★ PLAY-IN</div>
-          <div class="psdates">30 APR / 3 MAG 2026</div>
+          <div class="psdates">${playinDates || 'DATE DA DEFINIRE'}</div>
         </div>
         <span class="pschev">▼</span>
       </div>
       <div class="psbody">
-        <div class="psrow">📅 <em>PRIMO TURNO 30 APR · SECONDO TURNO 3 MAG</em></div>
         <div class="psrow">🏀 <em>GARA UNICA IN CASA DELLA MEGLIO CLASSIFICATA</em></div>
         <div class="psrow">⚠ <em>VIRTUS (${vStats.pos}ª) E LUISS (${lStats.pos}ª) ${vs<=6 && ls<=6 ? 'ACCEDONO DIRETTAMENTE AI PLAYOFF — IL PLAY-IN NON LE RIGUARDA' : 'DEVONO MANTENERE QUESTA POSIZIONE'}</em></div>
       </div>
@@ -2088,7 +2114,7 @@ function renderPost() {
         <div class="psbox">
           <div class="psbtitle">★ PROMOZIONE IN SERIE A2</div>
           <div class="psbrow"><span class="psbpos">🏆</span>Le 2 vincitrici delle Finali salgono in <em>Serie A2</em></div>
-          <div class="psbrow"><span class="psbpos">🥉</span>Spareggio campo neutro 21 giu per la <em>3ª promozione</em></div>
+          <div class="psbrow"><span class="psbpos">🥉</span>Spareggio campo neutro per la <em>3ª promozione</em> (data da definire)</div>
         </div>
       </div>
     </div>
@@ -2205,11 +2231,8 @@ if ('serviceWorker' in navigator) {
     if (!swRefreshing) { swRefreshing = true; window.location.reload(); }
   });
 
-  navigator.serviceWorker.addEventListener('message', e => {
-    if (e.data && e.data.type === 'DATA_UPDATED') {
-      doRefresh(false);
-    }
-  });
+  // Niente handler DATA_UPDATED: il SW risponde network-first, un
+  // re-fetch su notifica creerebbe un loop di refresh.
 }
 
 function showUpdateBanner() {
