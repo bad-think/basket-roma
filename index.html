@@ -169,6 +169,8 @@ header{
 .tab.on.tv{background:var(--red);color:var(--yellow);box-shadow:3px 3px 0 var(--black)}
 .tab.on.tl{background:var(--blue);color:var(--yellow);box-shadow:3px 3px 0 var(--black)}
 .tab.on.tp{background:var(--yellow);color:var(--black);box-shadow:3px 3px 0 var(--red)}
+.tab.on.tcup{background:var(--black);color:var(--yellow);box-shadow:3px 3px 0 var(--yellow)}
+.tab.on.teuro{background:#003366;color:#fff;box-shadow:3px 3px 0 var(--yellow)}
 .tab-crest{
   background:var(--cream);padding:1px 3px;
   border:1px solid rgba(0,0,0,.5);
@@ -829,6 +831,8 @@ header{
 .psblock.playoff .pshead{background:var(--red);color:var(--yellow)}
 .psblock.playin .pshead{background:var(--yellow);color:var(--black)}
 .psblock.info .pshead{background:var(--black);color:var(--yellow)}
+.psblock.cup .pshead{background:var(--black);color:var(--yellow)}
+.psblock.euro .pshead{background:#003366;color:#fff}
 .pshead{
   padding:9px 12px;
   display:flex;align-items:center;justify-content:space-between;
@@ -1054,6 +1058,8 @@ header{
     <button class="tab tbr"    onclick="setTab('bc_roma_spqr')">BC ROMA</button>
     <button class="tab tmx"    onclick="setTab('maxima_roma')">MAXIMA</button>
     <button class="tab tp"     onclick="setTab('post')">PLAYOFF</button>
+    <button class="tab tcup"   onclick="setTab('cups')">COPPE</button>
+    <button class="tab teuro"  onclick="setTab('eurocup')">EUROCUP</button>
   </div>
 </header>
 
@@ -1145,6 +1151,10 @@ let classificaUrlByTeam = JSON.parse(localStorage.getItem('brc_cubt') || '{}');
 // v8.9.2: stato serie chiuse + config squadre per detection awaiting/eliminated
 let seriesClosed = JSON.parse(localStorage.getItem('brc_sc') || '[]');
 let teamsConfig = JSON.parse(localStorage.getItem('brc_tc') || '{}');
+// v9.3: classifiche per competizione + config competizioni (tab Coppe/EuroCup)
+let standingsByCompetition = JSON.parse(localStorage.getItem('brc_sbc') || '{}');
+let competitionsConfig = JSON.parse(localStorage.getItem('brc_cc') || '{}');
+let seasonInfo = JSON.parse(localStorage.getItem('brc_si') || '{}');
 let currentTab = 'all';
 let notifEnabled = localStorage.getItem('brc_n') === '1';
 let cdTimer = null;
@@ -1169,8 +1179,8 @@ const fmt = s => {
   return `${D[d.getDay()]} ${d.getDate()} ${M[d.getMonth()]} ${d.getFullYear()}`;
 };
 const fmtUpper = s => fmt(s).toUpperCase();
-const phL = p => ({regular:'Regular Season',playin:'Play-In',playoff:'Playoff',playout:'Playout',cup:'Coppa',europe:'EuroCup'}[p]||p);
-const phShort = p => ({regular:'REG',playin:'PLAY-IN',playoff:'PLAYOFF',playout:'PLAYOUT',cup:'COPPA',europe:'EUROCUP'}[p]||String(p||'').toUpperCase());
+const phL = p => ({regular:'Regular Season',playin:'Play-In',playoff:'Playoff',playout:'Playout',cup:'Coppa',europe:'EuroCup',knockout:'Knockout'}[p]||p);
+const phShort = p => ({regular:'REG',playin:'PLAY-IN',playoff:'PLAYOFF',playout:'PLAYOUT',cup:'COPPA',europe:'EUROCUP',knockout:'KNOCKOUT'}[p]||String(p||'').toUpperCase());
 
 function getTeamStats(teamKey) {
   let s = null;
@@ -1355,9 +1365,14 @@ function adaptV9ToLegacy(data) {
     compLabel[c.id] = c.category === 'A' ? 'Serie A LBA' : (c.category || c.id);
   for (const m of safeMatches) if (!m.competition_label) m.competition_label = compLabel[m.competition_id] || '';
 
+  const competitionsConfig = {};
+  for (const t of teamsList) competitionsConfig[t.key] = t.active_competitions || [];
+
   return {
     matches: safeMatches,
     standingsByCompetition: data.standings_by_competition || {},
+    competitionsConfig,
+    seasonInfo: (data.config && data.config.lba_season_info) || {},
     standings: data.standings || {},
     teamsConfig: teamsObj,
     classificaUrlByTeam: classByTeam,
@@ -1395,6 +1410,12 @@ function doRefresh(manual) {
         classificaUrl = firstUrl;
         localStorage.setItem('brc_cu', classificaUrl);
       }
+      standingsByCompetition = data.standingsByCompetition || {};
+      localStorage.setItem('brc_sbc', JSON.stringify(standingsByCompetition));
+      competitionsConfig = data.competitionsConfig || {};
+      localStorage.setItem('brc_cc', JSON.stringify(competitionsConfig));
+      seasonInfo = data.seasonInfo || {};
+      localStorage.setItem('brc_si', JSON.stringify(seasonInfo));
       // series_closed convertito da v9
       if (data.seriesClosed && data.seriesClosed.length) {
         seriesClosed = data.seriesClosed;
@@ -1480,6 +1501,8 @@ function render() {
   const c = document.getElementById('appContent');
   if (!c) return;
   if (currentTab === 'post') { c.innerHTML = renderPost(); return; }
+  if (currentTab === 'cups') { c.innerHTML = renderCups(); return; }
+  if (currentTab === 'eurocup') { c.innerHTML = renderEuroCup(); return; }
 
   const filtered = matches.filter(m => currentTab==='all' || m.team===currentTab)
     .sort((a,b)=>a.date.localeCompare(b.date));
@@ -1990,6 +2013,155 @@ function renderFooter() {
   </div>`;
 }
 
+
+// ============================================================
+// EXTRA-CAMPIONATO (v9.3): tab COPPE + EUROCUP
+// Guidate dai dati: gare da matches per competition_id, config
+// competizioni e standings_by_competition da data-v9.json.
+// Nessun hardcode gare: quando i fetcher coppe pubblicano, le
+// card compaiono da sole. Stato vuoto pulito finché 0 gare.
+// ============================================================
+function compConfig(team, compId) {
+  return (competitionsConfig[team] || []).find(c => c.id === compId) || {};
+}
+function compStanding(team, compId) {
+  const st = (standingsByCompetition[team] || {})[compId];
+  if (!st || !st.pos) return null;
+  return st;
+}
+function compMatches(compId) {
+  return matches.filter(m => m.competition_id === compId)
+    .sort((a,b) => a.date.localeCompare(b.date) || String(a.time||'').localeCompare(String(b.time||'')));
+}
+function compMatchCards(list) {
+  if (!list.length) return '';
+  const upcoming = list.filter(m => !isPast(m.date) || isToday(m.date));
+  const past = list.filter(m => isPast(m.date) && !isToday(m.date));
+  let h = '';
+  if (upcoming.length) {
+    h += `<div class="slbl">► COMING UP — CASA</div><div class="mlist">`;
+    upcoming.forEach((m,i) => { h += renderCard(m,i,false); });
+    h += `</div>`;
+  }
+  if (past.length) {
+    h += `<div class="slbl">◄ REPLAY — RISULTATI</div><div class="mlist">`;
+    [...past].reverse().forEach((m,i) => { h += renderCard(m,i+upcoming.length,true); });
+    h += `</div>`;
+  }
+  return h;
+}
+function compTeamHead(team, extra) {
+  return `<div class="pst-head">
+      <div class="pst-crest">${crestImg(team)}</div>
+      <div class="pst-name">${escHtml((TEAM_LABEL[team]||team).toUpperCase())}${extra ? ' · ' + escHtml(extra) : ''}</div>
+    </div>`;
+}
+function standingRow(st, suffix) {
+  if (!st) return `<div class="psrow">📊 <em>CLASSIFICA NON ANCORA DISPONIBILE</em></div>`;
+  return `<div class="psrow">📊 <em>${st.pos}° POSTO${suffix ? ' ' + escHtml(suffix) : ''}</em> — ${st.pts}PT (${st.w}W—${st.l}L)</div>`;
+}
+
+function renderEuroCup() {
+  const seasonLbl = getCurrentSeasonLabel();
+  const teams = ['bc_roma_spqr','maxima_roma'];
+  const all = compMatches('eurocup_2627');
+  const toggle = `onclick="this.parentElement.classList.toggle('open')"`;
+  const blocks = teams.map(team => {
+    const cfg = compConfig(team, 'eurocup_2627');
+    const grp = cfg.eurocup_group ? `GRUPPO ${cfg.eurocup_group}` : '';
+    const list = all.filter(m => m.team === team);
+    const played = list.filter(m => m.sh != null && m.sa != null);
+    const wins = played.filter(m => m.sh > m.sa).length;
+    return `<div class="psblock euro open">
+      <div class="pshead" ${toggle}>
+        <div class="pshead-left">
+          <div class="pstitle">★ ${escHtml((TEAM_LABEL[team]||team).toUpperCase())}</div>
+          <div class="psdates">EUROCUP ${grp} · ${list.length} GARE CASA · ${wins}/${played.length} VINTE</div>
+        </div>
+        <span class="pschev">▼</span>
+      </div>
+      <div class="psbody">
+        ${compTeamHead(team, grp)}
+        ${standingRow(compStanding(team,'eurocup_2627'), grp ? 'IN ' + grp : '')}
+        <div class="sbnr-actions"><a class="sb-btn" href="${escHtml(CLASSIFICA_URLS_BY_CATEGORY['EuroCup'])}" target="_blank" rel="noopener">CLASSIFICA UFFICIALE EUROCUP ↗</a></div>
+      </div>
+    </div>
+    ${compMatchCards(list)}`;
+  }).join('');
+  return `<div class="post-wrap">
+    <div class="post-title">EUROCUP<br/>EUROPA IN CASA</div>
+    <div class="post-sub">★ EUROCUP ${seasonLbl} · BC ROMA GRUPPO D · MAXIMA GRUPPO B ★</div>
+    ${all.length ? blocks : `<div class="empty">★ NESSUNA GARA EUROCUP IN CALENDARIO ★</div>`}
+    ${renderSources()}
+    ${renderFooter()}
+  </div>`;
+}
+
+function cupSection(opts) {
+  // opts: {cls,title,dates,note,teams:[{team,compId,champId,zonePos,zoneLbl}],compId}
+  const list = compMatches(opts.compId);
+  const toggle = `onclick="this.parentElement.classList.toggle('open')"`;
+  const teamRows = opts.teams.map(({team, champId, zonePos, zoneLbl}) => {
+    const st = compStanding(team, champId) || getTeamStats(team);
+    const pos = parseInt(st && st.pos) || 99;
+    const inZone = pos <= zonePos;
+    return `<div class="psteam">
+      ${compTeamHead(team)}
+      <div class="psstatus ${inZone ? 'q' : 'r'}">${inZone ? '★ IN ZONA QUALIFICAZIONE' : '⚠ FUORI ZONA AL MOMENTO'}</div>
+      ${standingRow(st && st.pos !== '-' ? st : null, 'IN CAMPIONATO')}
+      <div class="psrow">🎯 <em>${escHtml(zoneLbl)}</em></div>
+    </div>`;
+  }).join('<div class="ps-divider"></div>');
+  const games = list.length ? compMatchCards(list)
+    : `<div class="psrow">🗓 <em>GARE NON ANCORA PUBBLICATE — COMPARIRANNO QUI IN AUTOMATICO APPENA LA LEGA LE RILASCIA</em></div>`;
+  return `<div class="psblock ${opts.cls} open">
+      <div class="pshead" ${toggle}>
+        <div class="pshead-left">
+          <div class="pstitle">★ ${escHtml(opts.title)}</div>
+          <div class="psdates">${escHtml(opts.dates)}</div>
+        </div>
+        <span class="pschev">▼</span>
+      </div>
+      <div class="psbody">
+        ${opts.note ? `<div class="psrow">🏆 <em>${escHtml(opts.note)}</em></div><div class="ps-divider"></div>` : ''}
+        ${teamRows}
+        <div class="ps-divider"></div>
+        ${games}
+      </div>
+    </div>`;
+}
+
+function renderCups() {
+  const seasonLbl = getCurrentSeasonLabel();
+  const f8 = (seasonInfo && seasonInfo.coppa_italia_final8) || {};
+  const f8Note = (compConfig('bc_roma_spqr','coppa_lba_2627').note || '')
+    || 'Frecciarossa Final Eight Torino 18-21/02/2027; qualificate top-8 girone andata.';
+  const lnpNote = (compConfig('virtus','coppa_lnp_2627').note || '')
+    || 'Final Four 12-14/03/2027; qualificate prime 2 girone A e B al termine andata.';
+  return `<div class="post-wrap">
+    <div class="post-title">COPPE<br/>EXTRA CAMPIONATO</div>
+    <div class="post-sub">★ COPPA ITALIA LBA + LNP ${seasonLbl} ★</div>
+    ${cupSection({
+      cls:'cup', title:'COPPA ITALIA LBA — FINAL EIGHT',
+      dates:`${f8.dates ? f8.dates.split('/').join(' → ') : '18 → 21 FEB 2027'} · ${((f8.venue||'Inalpi Arena') + ', ' + (f8.city||'Torino')).toUpperCase()}`,
+      note:f8Note, compId:'coppa_lba_2627',
+      teams:[
+        {team:'bc_roma_spqr', champId:'lba_2627', zonePos:8, zoneLbl:'QUALIFICAZIONE: TOP-8 GIRONE ANDATA LBA (15ª GIORNATA 10/01/2027)'},
+        {team:'maxima_roma', champId:'lba_2627', zonePos:8, zoneLbl:'QUALIFICAZIONE: TOP-8 GIRONE ANDATA LBA (15ª GIORNATA 10/01/2027)'}
+      ]})}
+    ${cupSection({
+      cls:'cup', title:'COPPA ITALIA LNP — SERIE B',
+      dates:'FINAL FOUR 12 → 14 MAR 2027 · SEDE UNICA DA DEFINIRE',
+      note:lnpNote, compId:'coppa_lnp_2627',
+      teams:[
+        {team:'virtus', champId:'b_naz_2627', zonePos:2, zoneLbl:'QUALIFICAZIONE: PRIME 2 GIRONE B AL TERMINE ANDATA'},
+        {team:'luiss', champId:'b_naz_2627', zonePos:2, zoneLbl:'QUALIFICAZIONE: PRIME 2 GIRONE B AL TERMINE ANDATA'}
+      ]})}
+    ${renderSources()}
+    ${renderFooter()}
+  </div>`;
+}
+
 // ============================================================
 // POST SEASON
 // ============================================================
@@ -2131,7 +2303,7 @@ function renderPost() {
 function setTab(t) {
   currentTab = t;
   document.querySelectorAll('.tab').forEach(el=>el.classList.remove('on'));
-  const map = {all:'ta',virtus:'tv',luiss:'tl',bc_roma_spqr:'tbr',maxima_roma:'tmx',post:'tp'};
+  const map = {all:'ta',virtus:'tv',luiss:'tl',bc_roma_spqr:'tbr',maxima_roma:'tmx',post:'tp',cups:'tcup',eurocup:'teuro'};
   document.querySelectorAll('.tab.'+map[t]).forEach(el=>el.classList.add('on'));
   render();
   window.scrollTo({top:0, behavior:'smooth'});
