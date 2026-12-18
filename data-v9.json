@@ -1,6 +1,6 @@
 {
   "$schema_version": "9.0",
-  "last_updated": "2026-12-18T00:22:15.628628",
+  "last_updated": "2026-12-18T07:40:43.835494",
   "season": "2026-27",
   "config": {
     "season": "2026-27",
@@ -1677,9 +1677,9 @@
       "l": 3
     },
     "luiss": {
-      "pos": 17,
-      "pts": 6,
-      "w": 3,
+      "pos": 16,
+      "pts": 8,
+      "w": 4,
       "l": 10
     },
     "bc_roma_spqr": {
