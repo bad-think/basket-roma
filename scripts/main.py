@@ -2,7 +2,7 @@
 """
 main.py — Orchestrator Basket Roma v9.0.
 
-Fase 2: invoca i fetcher per ogni (team, competition).
+Fase 4 (cutover): v9 autonomo, stateful su data-v9.json. Invoca i fetcher per ogni (team, competition).
 - Per ogni team in config:
     Per ogni active_competition:
         - Istanzia il fetcher giusto via REGISTRY
@@ -38,7 +38,7 @@ from fetchers import REGISTRY, RssPoolFetcher  # noqa: E402
 # ============================================================================
 ROOT = _HERE.parent
 DEFAULT_CONFIG = ROOT / "config" / "seasons" / "2026-27.json"
-DEFAULT_DATA = ROOT / "data.json"
+DEFAULT_DATA = ROOT / "data-v9.json"
 OUT_V9 = ROOT / "data-v9.json"
 
 
@@ -94,9 +94,12 @@ def run_fetchers(state: State) -> None:
                     print(f"  📋 Schedule: {len(new_matches)} match recuperati")
                     changed = state.merge_matches(new_matches)
                     print(f"  ✏️  Merge: {changed} match modificati/aggiunti")
+                    pruned = state.prune_stale_regular(team.key, comp.id, new_matches)
+                    if pruned:
+                        print(f"  🧹 Prune: {pruned} gare regular obsolete rimosse")
                 else:
-                    print(f"  · Schedule: nessuna nuova partita "
-                          f"(regular gestita da v8.9, playoff: in attesa LNP)")
+                    print(f"  · Schedule: nessuna partita da {comp.fetcher} "
+                          f"(fonte vuota o competizione non iniziata)")
             except Exception as e:
                 print(f"  ⚠️  fetch_schedule fallito: {type(e).__name__}: {e}")
 
@@ -105,6 +108,20 @@ def run_fetchers(state: State) -> None:
                 state.matches = fetcher.fetch_scores(state.matches)
             except Exception as e:
                 print(f"  ⚠️  fetch_scores fallito: {type(e).__name__}: {e}")
+
+            # Classifica competizione (se il fetcher la espone)
+            fetch_standing = getattr(fetcher, "fetch_standing", None)
+            if callable(fetch_standing):
+                try:
+                    standing = fetch_standing()
+                    if standing is not None:
+                        state.standings_by_competition.setdefault(team.key, {})[comp.id] = standing
+                        if comp.type == "championship":
+                            state.standings[team.key] = standing
+                        print(f"  🏆 [{team.key}] {comp.category}: {standing.pos}° "
+                              f"{standing.w}V-{standing.l}P {standing.pts}pt")
+                except Exception as e:
+                    print(f"  ⚠️  fetch_standing fallito: {type(e).__name__}: {e}")
 
     # 2. Fase cross-team: RSS pool per score ancora mancanti
     enabled_rss = season.enabled_rss()
@@ -161,7 +178,7 @@ def _apply_rss_pool(state: State, pool: RssPoolFetcher) -> int:
 # ============================================================================
 def main() -> int:
     args = parse_args()
-    print(f"\n🏀 Basket Roma v9.0 — Fase 2.1 (Hybrid) — "
+    print(f"\n🏀 Basket Roma v9.1 — Fase 4 cutover — "
           f"{datetime.now().strftime('%d/%m/%Y %H:%M')}")
     print("=" * 72)
 
@@ -200,6 +217,25 @@ def main() -> int:
     if args.dry_run:
         return 0
 
+    # Validazione anti-corruzione: ogni competition abilitata con fasi regular
+    # deve avere almeno una gara casa, altrimenti NON sovrascrivere lo state.
+    if not args.no_fetch:
+        missing = []
+        for team in state.season.teams:
+            for comp in team.active_competitions:
+                if getattr(comp, "enabled", True) is False:
+                    continue
+                if "regular" not in comp.phases:
+                    continue
+                n = sum(1 for m in state.matches
+                        if m.team_key == team.key and m.competition_id == comp.id)
+                if n == 0:
+                    missing.append(f"{team.key}/{comp.id}")
+        if missing:
+            print(f"❌ Validazione fallita, nessuna gara per: {', '.join(missing)}. "
+                  f"State NON salvato.")
+            return 3
+
     # Save
     state.last_updated = datetime.now().isoformat()
     print(f"\n💾 Salvataggio:")
@@ -208,8 +244,8 @@ def main() -> int:
     if args.write_legacy:
         state.save_legacy(args.data)
         print(f"   ✓ {args.data} (schema legacy v8.9)")
-    else:
-        print(f"   ⊘ {args.data} non toccato (usa --write-legacy per cutover)")
+    elif args.data != args.out_v9:
+        print(f"   ⊘ {args.data} non toccato (legacy dismesso in Fase 4)")
 
     print("\n✅ Completato.")
     return 0

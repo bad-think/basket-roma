@@ -21,18 +21,16 @@ PWA per seguire le squadre romane di pallacanestro: calendario gare casalinghe, 
 ## Architettura
 
 ```
-cron (3-8/giorno) — .github/workflows/update-data.yml
+cron (8/giorno) — .github/workflows/update-data.yml
 │
-├── 1. scripts/update_data.py  (v8.9 legacy)
-│       Scraping LNP: calendario, classifica girone Serie B
-│       → data.json  (schema legacy, Virtus + LUISS)
-│
-└── 2. scripts/main.py  (v9 orchestrator)
-        Arricchisce v8.9 + gestisce team LBA:
-        ├── fetchers/lnp.py      → tabellini, parziali, playoff dedotti
-        ├── fetchers/lba.py      → calendario BC Roma e Maxima (legabasket.it)
-        ├── fetchers/rss_pool.py → score da feed RSS (Sportando, PianetaBasket)
-        └── core/ (models, state, season)
+└── scripts/main.py  (v9.1, Fase 4 cutover 18/12/2026: unico sistema, stateful)
+        ├── fetchers/lnp.py      → Serie B regular+classifica (API Domino LNP),
+        │                          tabellini, parziali, playoff dedotti
+        ├── fetchers/lba.py      → Serie A BC Roma e Maxima (API legabasket.it)
+        ├── fetchers/eurocup.py  → EuroCup BCR/MRO (api-live.euroleague.net)
+        ├── fetchers/coppe.py    → Coppa Italia LBA Final Eight + Coppa LNP
+        ├── fetchers/rss_pool.py → score da feed RSS (Sportando)
+        └── core/ (models, state)
         → data-v9.json  (schema v9.0, fonte primaria frontend)
                 │
                 ▼
@@ -41,9 +39,9 @@ cron (3-8/giorno) — .github/workflows/update-data.yml
 ```
 
 **Principi operativi:**
-- `continue-on-error: true` su v9 → v8.9 continua sempre
+- Niente `continue-on-error`: se v9 fallisce o la validazione anti-corruzione blocca, il workflow fallisce visibilmente
 - `concurrency: update-data` → nessun push parallelo
-- Step cleanup idempotente dopo ogni run
+- Dedup + prune gare obsolete nello state a ogni run
 - Freshness-check alert se cron fermo >24h
 - Costo: **€0** (repo pubblico, GitHub Actions free)
 
@@ -56,18 +54,18 @@ basket-roma/
 ├── index.html              # PWA frontend (single file, 4 team)
 ├── sw.js                   # service worker offline
 ├── manifest.json
-├── data.json               # output v8.9 (Virtus + LUISS)
 ├── data-v9.json            # output v9  (4 squadre, schema 9.0)
 │
 ├── scripts/
-│   ├── update_data.py      # v8.9 legacy (LNP Serie B)
-│   ├── main.py             # v9 orchestrator
+│   ├── main.py             # v9.1 orchestrator (unico sistema)
 │   ├── core/
 │   │   ├── models.py       # Match, Team, Competition, Season, Standing
 │   │   └── state.py        # state loader + merge + save_v9
 │   └── fetchers/
-│       ├── lnp.py          # LNP: schedule, tabellino, probing external_id
-│       ├── lba.py          # LBA: legabasket.it (schedule statica + fetcher live)
+│       ├── lnp.py          # LNP: Domino regular/classifica, tabellino, probing
+│       ├── lba.py          # LBA: API legabasket.it get-team-schedules
+│       ├── eurocup.py      # EuroCup: api-live.euroleague.net
+│       ├── coppe.py        # Coppa Italia LBA + Coppa Italia LNP
 │       ├── rss_pool.py     # RSS pool multi-source con guard pubDate
 │       ├── _http.py
 │       └── _text.py
@@ -75,12 +73,11 @@ basket-roma/
 ├── config/
 │   └── seasons/
 │       ├── 2025-26.json    # stagione chiusa (series_closed completi)
-│       └── 2026-27.json    # stagione corrente (4 team, home_games LBA)
+│       └── 2026-27.json    # stagione corrente (4 team, 8 competizioni)
 │
 └── .github/workflows/
     ├── update-data.yml         # cron principale
-    ├── freshness-check.yml
-    └── update-data-v9-test.yml # test manuale
+    └── freshness-check.yml
 ```
 
 ---
@@ -110,19 +107,19 @@ basket-roma/
 
 | Fase | Target | Descrizione |
 |---|---|---|
-| 4 | inverno 2026 | Cutover completo: dismissione `update_data.py`, v9 unico sistema |
-| 6 | ott 2026 | Fetcher LBA live (legabasket.it __NEXT_DATA__ / API) per score in tempo reale |
-| 6b | ott 2026 | Fetcher EuroCup (euroleaguebasketball.net) — BC Roma Gruppo D |
-| 7 | feb 2027 | Coppa Italia LBA Final Eight (Torino, 17-21/02/2027) |
+| 4 | ✅ 18/12/2026 | Cutover completo: v9 unico sistema stateful, legacy dismesso |
+| 6 | ✅ 18/12/2026 | Fetcher LBA live via API legabasket.it (score + classifica) |
+| 6b | ✅ 18/12/2026 | Fetcher EuroCup via api-live.euroleague.net (BC Roma Gruppo D, Maxima Gruppo B) |
+| 7 | ✅ 18/12/2026 | Fetcher coppe: Final Eight Torino 18-21/02/2027 + Coppa LNP Final Four 12-14/03/2027 (gare quando pubblicate) |
 | 8 | 2027-28 | Fetcher NBA Europe (se slot confermato per Roma) |
 
 ---
 
 ## Note tecniche
 
-**LBA fetcher (Fase 6):** legabasket.it è un'app Next.js con SSR. Il piano è estrarre `__NEXT_DATA__` o usare l'endpoint `/_next/data/{buildId}/...`. Fino al fetcher live, il calendario casalingo è pre-caricato in `config/seasons/2026-27.json → home_games`.
+**LBA fetcher (Fase 6):** API JSON ufficiale `legabasket.it/api/teams/get-team-schedules?id=1761|1762` (calendario, score, classifica). `home_games` in config resta solo fallback se l'API non risponde.
 
-**EuroCup BC Roma 2026-27:** Gruppo D con Lietkabelis, BOSNA BH Telecom, PAOK, Manresa, Balkan, ratiopharm Ulm (AS Monaco esclusa per insolvenza). Prima gara casa: 06/10/2026 vs Lietkabelis (PalaTiziano).
+**EuroCup 2026-27:** BC Roma Gruppo D (codice API `BCR`), Maxima Roma Gruppo B (codice `MRO`), via `api-live.euroleague.net`. Gare casa, score, parziali e classifica di gruppo aggiornati a ogni run.
 
 **Modalità sviluppo:** browser-only — tutte le modifiche via GitHub web editor. Nessun terminale locale. Documento operativo: [`CONTINUITA.md`](CONTINUITA.md).
 
@@ -135,7 +132,7 @@ basket-roma/
 - **Hosting:** GitHub Pages (branch `main`)
 - **CI/CD:** GitHub Actions (free tier illimitato su repo pubblici)
 - **Storage:** JSON committati nel repo
-- **Dati:** LNP, legabasket.it, RSS (Sportando, PianetaBasket)
+- **Dati:** LNP (Domino), legabasket.it API, Euroleague API, RSS (Sportando)
 
 ---
 

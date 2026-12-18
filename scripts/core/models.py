@@ -15,9 +15,9 @@ from dataclasses import dataclass, field, asdict
 from typing import Literal, Any
 
 # Tipi enumerati come Literal stringa (no enum, più semplice da serializzare)
-Phase = Literal["regular", "playoff", "playout", "cup", "europe"]
-CompetitionType = Literal["championship", "cup", "european"]
-FetcherType = Literal["lnp", "rss_pool", "pianetabasket", "manual"]
+Phase = Literal["regular", "playoff", "playin", "playout", "cup", "europe"]
+CompetitionType = Literal["championship", "cup", "eurocup", "european"]
+FetcherType = Literal["lnp", "lba", "eurocup", "coppa_lba", "coppa_lnp", "rss_pool", "pianetabasket", "manual"]
 
 
 # ============================================================================
@@ -29,17 +29,22 @@ class Venue:
     name: str
     address: str = ""
     maps_url: str = ""
+    extra: dict[str, Any] = field(default_factory=dict)
 
     @classmethod
     def from_dict(cls, d: dict[str, Any]) -> "Venue":
+        known = {"name", "address", "maps_url"}
         return cls(
             name=d.get("name", ""),
             address=d.get("address", ""),
             maps_url=d.get("maps_url", ""),
+            extra={k: v for k, v in d.items() if k not in known},
         )
 
     def to_dict(self) -> dict[str, Any]:
-        return asdict(self)
+        out = {"name": self.name, "address": self.address, "maps_url": self.maps_url}
+        out.update(self.extra)
+        return out
 
 
 # ============================================================================
@@ -63,9 +68,17 @@ class Competition:
     home_games: list[dict] = field(default_factory=list)
     legabasket_id: int = 0
     legabasket_id_slug: str = ""
+    team_slug: str = ""
+    eurocup_code: str = ""
+    eurocup_group: str = ""
+    source_url: str = ""
+    extra: dict[str, Any] = field(default_factory=dict)
 
     @classmethod
     def from_dict(cls, d: dict[str, Any]) -> "Competition":
+        known = {"id","type","category","fetcher","girone","source_slug","rss_section",
+                 "phases","enabled","home_games","legabasket_id","legabasket_id_slug",
+                 "team_slug","eurocup_code","eurocup_group","source_url"}
         return cls(
             id=d["id"],
             type=d.get("type", "championship"),
@@ -79,10 +92,20 @@ class Competition:
             home_games=d.get("home_games", []),
             legabasket_id=d.get("legabasket_id", 0),
             legabasket_id_slug=d.get("legabasket_id_slug", ""),
+            team_slug=d.get("team_slug", ""),
+            eurocup_code=d.get("eurocup_code", ""),
+            eurocup_group=d.get("eurocup_group", ""),
+            source_url=d.get("source_url", ""),
+            extra={k: v for k, v in d.items() if k not in known},
         )
 
     def to_dict(self) -> dict[str, Any]:
-        return asdict(self)
+        out = asdict(self)
+        extra = out.pop("extra", {})
+        # Campi opzionali vuoti omessi per leggibilità config serializzata
+        out = {k: v for k, v in out.items() if v not in ("", 0, None, []) or k in ("id","type","category","fetcher","phases","enabled")}
+        out.update(extra)
+        return out
 
 
 # ============================================================================
@@ -99,6 +122,7 @@ class Team:
     color_secondary: str = "#FFFFFF"
     venue: Venue | None = None
     active_competitions: list[Competition] = field(default_factory=list)
+    extra: dict[str, Any] = field(default_factory=dict)
 
     @classmethod
     def from_dict(cls, d: dict[str, Any]) -> "Team":
@@ -113,6 +137,9 @@ class Team:
             active_competitions=[
                 Competition.from_dict(c) for c in d.get("active_competitions", [])
             ],
+            extra={k: v for k, v in d.items() if k not in {
+                "key","display_name","short_name","aliases","color_primary",
+                "color_secondary","venue","active_competitions"}},
         )
 
     def to_dict(self) -> dict[str, Any]:
@@ -125,6 +152,7 @@ class Team:
             "color_secondary": self.color_secondary,
             "venue": self.venue.to_dict() if self.venue else None,
             "active_competitions": [c.to_dict() for c in self.active_competitions],
+            **self.extra,
         }
 
 
@@ -258,7 +286,7 @@ class Match:
 def _infer_competition_id(d: dict[str, Any]) -> str:
     """Per match legacy v8.9 senza competition_id, deduce da phase/round."""
     # In v8.9 c'era una sola competizione attiva: B Nazionale 2025-26
-    return "b_naz_2526"
+    return ""
 
 
 # ============================================================================
@@ -340,6 +368,7 @@ class RssFeed:
     url: str
     categories: list[str] = field(default_factory=lambda: ["all"])
     enabled: bool = True
+    extra: dict[str, Any] = field(default_factory=dict)
 
     @classmethod
     def from_dict(cls, d: dict[str, Any]) -> "RssFeed":
@@ -347,10 +376,13 @@ class RssFeed:
             url=d["url"],
             categories=d.get("categories", ["all"]),
             enabled=d.get("enabled", True),
+            extra={k: v for k, v in d.items() if k not in {"url","categories","enabled"}},
         )
 
     def to_dict(self) -> dict[str, Any]:
-        return asdict(self)
+        out = {"url": self.url, "categories": self.categories, "enabled": self.enabled}
+        out.update(self.extra)
+        return out
 
 
 # ============================================================================
@@ -372,6 +404,7 @@ class Season:
     # non disponibile o fallisce. Lista di dict con keys: team_key, date, away,
     # external_id. Match matchata se (team_key, date, normalize(away)) coincide.
     match_id_overrides: list[dict[str, str]] = field(default_factory=list)
+    extra: dict[str, Any] = field(default_factory=dict)
 
     @classmethod
     def from_dict(cls, d: dict[str, Any]) -> "Season":
@@ -383,6 +416,9 @@ class Season:
             series_closed=[SeriesClosed.from_dict(s) for s in d.get("series_closed", [])],
             league_classifica_url=d.get("league_classifica_url", ""),
             match_id_overrides=d.get("match_id_overrides", []),
+            extra={k: v for k, v in d.items() if k not in {
+                "season","next_season","teams","rss_feeds","series_closed",
+                "league_classifica_url","match_id_overrides","$schema_version"}},
         )
 
     def to_dict(self) -> dict[str, Any]:
@@ -394,6 +430,7 @@ class Season:
             "rss_feeds": [r.to_dict() for r in self.rss_feeds],
             "series_closed": [s.to_dict() for s in self.series_closed],
             "match_id_overrides": self.match_id_overrides,
+            **self.extra,
         }
 
     def get_team(self, key: str) -> Team | None:

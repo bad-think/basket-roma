@@ -1127,7 +1127,9 @@ let classificaUrl = localStorage.getItem('brc_cu') || null;
 const CLASSIFICA_URLS_BY_CATEGORY = {
   "B Nazionale": "https://www.legapallacanestro.com/serie/4/classifica",
   "A2":          "https://www.legapallacanestro.com/serie/3/classifica",
-  "Serie A":     "https://www.legabasket.it/standings"
+  "Serie A":     "https://www.legabasket.it/standings",
+  "A":           "https://www.legabasket.it/standings",
+  "EuroCup":     "https://www.euroleaguebasketball.net/eurocup/standings/"
 };
 // Per team_key → URL classifica della sua categoria (popolato in doRefresh da data-v9.json)
 let classificaUrlByTeam = JSON.parse(localStorage.getItem('brc_cubt') || '{}');
@@ -1158,8 +1160,8 @@ const fmt = s => {
   return `${D[d.getDay()]} ${d.getDate()} ${M[d.getMonth()]} ${d.getFullYear()}`;
 };
 const fmtUpper = s => fmt(s).toUpperCase();
-const phL = p => ({regular:'Regular Season',playin:'Play-In',playoff:'Playoff',playout:'Playout'}[p]||p);
-const phShort = p => ({regular:'REG',playin:'PLAY-IN',playoff:'PLAYOFF',playout:'PLAYOUT'}[p]||p.toUpperCase());
+const phL = p => ({regular:'Regular Season',playin:'Play-In',playoff:'Playoff',playout:'Playout',cup:'Coppa',europe:'EuroCup'}[p]||p);
+const phShort = p => ({regular:'REG',playin:'PLAY-IN',playoff:'PLAYOFF',playout:'PLAYOUT',cup:'COPPA',europe:'EUROCUP'}[p]||String(p||'').toUpperCase());
 
 function getTeamStats(teamKey) {
   let s = null;
@@ -1173,7 +1175,7 @@ function getTeamStats(teamKey) {
     return '-';
   };
   return {
-    pos: getV('pos','posizione','position'),
+    pos: (()=>{const v=getV('pos','posizione','position'); return (v===0||v==='0')?'-':v;})(),
     pts: getV('pts','punti','points'),
     w: getV('w','vittorie','wins'),
     l: getV('l','sconfitte','losses')
@@ -1248,7 +1250,9 @@ function adaptV9ToLegacy(data) {
     external_id: dm.external_id || null,
     periods: dm.periods || null,
     sources: dm.sources || [],
-    tentative: dm.tentative || false
+    tentative: dm.tentative || false,
+    competition_id: dm.competition_id || '',
+    competition_label: dm.competition_label || ''
   }));
 
   // 2. Dedup intelligente: per stessa (team, opponent_normalized, phase, date)
@@ -1260,7 +1264,7 @@ function adaptV9ToLegacy(data) {
   //      b) match con game_num popolato vince (più "deciso")
   //      c) match con più sources vince (più triangolato)
   const normName = s => (s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-  const dedupKey = m => `${m.phase}|${m.team}|${normName(m.away)}|${m.date}`;
+  const dedupKey = m => `${m.competition_id}|${m.phase}|${m.team}|${normName(m.away)}|${m.date}`;
   const dedupMap = new Map();
   for (const m of mappedMatches) {
     const k = dedupKey(m);
@@ -1336,8 +1340,15 @@ function adaptV9ToLegacy(data) {
       }))
     : [];
 
+  // Etichetta competizione per card (LBA/EuroCup/Coppa/B Nazionale)
+  const compLabel = {};
+  for (const t of teamsList) for (const c of (t.active_competitions||[]))
+    compLabel[c.id] = c.category === 'A' ? 'Serie A LBA' : (c.category || c.id);
+  for (const m of safeMatches) if (!m.competition_label) m.competition_label = compLabel[m.competition_id] || '';
+
   return {
     matches: safeMatches,
+    standingsByCompetition: data.standings_by_competition || {},
     standings: data.standings || {},
     teamsConfig: teamsObj,
     classificaUrlByTeam: classByTeam,
@@ -1703,7 +1714,7 @@ function renderCard(m, idx, isPastCard) {
 
   return `<div class="gcard ${tcls}" style="${anim}">
     <div class="gc-top ${tcls}">
-      <span>★ ${phaseRound} · ${escHtml(tlbl.toUpperCase())}</span>
+      <span>★ ${phaseRound}${m.competition_label ? ' · ' + escHtml(m.competition_label.toUpperCase()) : ''} · ${escHtml(tlbl.toUpperCase())}</span>
       <span class="gc-time">${escHtml(topRight)}</span>
     </div>
     <div class="gc-body">

@@ -16,6 +16,8 @@ from typing import Any
 
 from .lnp import LNPFetcher
 from .lba import LBAFetcher
+from .eurocup import EuroCupFetcher
+from .coppe import CoppaLBAFetcher, CoppaLNPFetcher
 from .pianetabasket import PianetaBasketArticleFetcher
 from .rss_pool import RssPoolFetcher
 
@@ -24,6 +26,9 @@ from .rss_pool import RssPoolFetcher
 REGISTRY: dict[str, Any] = {
     "lnp": LNPFetcher,
     "lba": LBAFetcher,
+    "eurocup": EuroCupFetcher,
+    "coppa_lba": CoppaLBAFetcher,
+    "coppa_lnp": CoppaLNPFetcher,
     "pianetabasket": PianetaBasketArticleFetcher,
 }
 
@@ -38,6 +43,9 @@ __all__ = [
     "get_fetcher",
     "LNPFetcher",
     "LBAFetcher",
+    "EuroCupFetcher",
+    "CoppaLBAFetcher",
+    "CoppaLNPFetcher",
     "PianetaBasketArticleFetcher",
     "RssPoolFetcher",
 ]

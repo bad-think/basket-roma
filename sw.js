@@ -3,17 +3,18 @@
 // v2 — Strategia differenziata per asset statici e dati
 // ============================================================
 
-const CACHE_VERSION = 'basket-roma-v3';
+const CACHE_VERSION = 'basket-roma-v4';
 const STATIC_CACHE  = `${CACHE_VERSION}-static`;
 const DATA_CACHE    = `${CACHE_VERSION}-data`;
 
 // Asset statici: immutabili tra un refresh e l'altro
+// Path relativi allo scope SW (GitHub Pages serve da /basket-roma/)
 const STATIC_ASSETS = [
-  '/',
-  '/index.html',
-  '/manifest.json',
-  '/icon-192.png',
-  '/icon-512.png'
+  './',
+  './index.html',
+  './manifest.json',
+  './icon-192.png',
+  './icon-512.png'
 ];
 
 // ── INSTALL: pre-cache asset statici ─────────────────────────
@@ -55,7 +56,7 @@ self.addEventListener('fetch', e => {
     return;
   }
 
-  // 3. data.json → Network-First con fallback cache
+  // 3. data-v9.json/data.json → Network-First con fallback cache
   //    Se la rete risponde entro 4s → aggiorna cache e notifica l'app
   //    Se offline/lenta → serve dalla cache
   if (path.endsWith('data.json')) {
@@ -78,7 +79,7 @@ self.addEventListener('fetch', e => {
   // 6. HTML (index.html, /) → Stale-While-Revalidate
   //    Serve dalla cache subito (veloce), ma aggiorna in background.
   //    Alla visita successiva l'utente ha la versione aggiornata.
-  if (path === '/' || path.endsWith('.html')) {
+  if (path.endsWith('/') || path.endsWith('.html')) {
     e.respondWith(staleWhileRevalidate(e.request));
     return;
   }

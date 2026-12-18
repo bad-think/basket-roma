@@ -1,12 +1,12 @@
 """
-lnp.py — Fetcher per Lega Nazionale Pallacanestro (Hybrid mode).
+lnp.py — Fetcher per Lega Nazionale Pallacanestro (Fase 4: v9 autonomo).
 
-STRATEGIA v9.0 HYBRID:
-v9 NON re-implementa il parser calendario regular season LNP. Quella logica
-è in v8.9 update_data.py (~2000 righe raffinate negli anni) e gira già su
-main: produce data.json affidabile per regular season + score.
-
-v9 si limita a:
+Regular season + classifica: API Domino LNP (lnpstat.domino.it), la stessa
+fonte statistiche del sito ufficiale, verificata 18/12/2026:
+  task=schedule&year=x2627&league=ita3_b&round=N  → gare con round/external_id
+  task=standings&year=x2627&league=ita3_b&round=N → classifica completa
+Fallback regular: parser calendario pagina squadra (portato da v8.9).
+Playoff:
 1. Bracket QF parser — generazione automatica gare Quarti di Finale dal
    testo strutturato pubblicato da LNP (regex pattern stabile).
 2. Next-round deducer (Fase 2.2) — per i round successivi (SF, F) LNP NON
@@ -22,11 +22,12 @@ v9 si limita a:
 """
 from __future__ import annotations
 
+import json
 import re
 from datetime import date
 from typing import Iterator
 
-from core.models import Competition, Match, Season, Team
+from core.models import Competition, Match, Season, Standing, Team
 from ._http import http_get_text
 from ._text import normalize, team_name_matches, strip_html
 
@@ -96,12 +97,122 @@ class LNPFetcher:
     # API PUBBLICA
     # ==================================================================
     def fetch_schedule(self) -> list[Match]:
-        """Schedule playoff: QF bracket + SF/F dedotti da advancement."""
-        if "playoff" not in self.comp.phases:
+        """Regular (Domino, fallback pagina squadra) + playoff bracket/deducer."""
+        games: list[Match] = []
+        if "regular" in self.comp.phases:
+            games += self._fetch_regular_domino()
+            if not games:
+                games += self._fetch_regular_team_page()
+        if "playoff" in self.comp.phases:
+            qf_games = self._fetch_playoff_bracket()
+            advance_games = self._fetch_next_rounds_from_advances()
+            games += self._filter_closed_series(qf_games + advance_games)
+        return games
+
+    # ==================================================================
+    # REGULAR SEASON — API Domino LNP
+    # ==================================================================
+    def _domino_league(self) -> str:
+        girone = (self.comp.girone or "").lower()
+        if self.comp.category == "B Nazionale" and girone:
+            return f"ita3_{girone}"
+        if self.comp.category == "A2":
+            return "ita2"
+        return ""
+
+    def _domino(self, task: str, rnd: int):
+        league = self._domino_league()
+        if not league:
+            return None
+        url = (f"https://lnpstat.domino.it/getstatisticsfiles?task={task}"
+               f"&year=x{self._season_short()}&league={league}&round={rnd}")
+        raw = http_get_text(url, timeout=10)
+        if not raw:
+            return None
+        try:
+            return json.loads(raw)
+        except (json.JSONDecodeError, ValueError):
+            return None
+
+    def _fetch_regular_domino(self) -> list[Match]:
+        aliases = [self.team.display_name] + self.team.aliases
+        out: list[Match] = []
+        # Round in parallelo (34 GET ~1s l'una in sequenza); cache HTTP condivisa
+        # tra le due squadre dello stesso girone.
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(max_workers=8) as ex:
+            rounds_games = list(ex.map(lambda r: (r, self._domino("schedule", r)),
+                                       range(1, 39 if self.comp.category == "A2" else 35)))
+        for rnd, games in rounds_games:
+            if not isinstance(games, list) or not games:
+                continue
+            for g in games:
+                if not team_name_matches(g.get("teamname_home", ""), aliases):
+                    continue
+                d_raw = g.get("date", "")
+                m = re.match(r"(\d{1,2})/(\d{1,2})/(\d{4})", d_raw)
+                if not m:
+                    continue
+                iso = f"{int(m.group(3)):04d}-{int(m.group(2)):02d}-{int(m.group(1)):02d}"
+                finished = g.get("game_status") == "finished"
+                def _score(k):
+                    try:
+                        return int(g[k]) if finished and g.get(k) is not None else None
+                    except (TypeError, ValueError):
+                        return None
+                out.append(Match(
+                    id=f"{self.team.key}_{self.comp.id}_r{rnd}",
+                    team_key=self.team.key, competition_id=self.comp.id,
+                    phase="regular", date=iso, time=g.get("time") or "20:00",
+                    home=g.get("teamname_home", ""), away=g.get("teamname_away", ""),
+                    round=rnd, sh=_score("score_home"), sa=_score("score_away"),
+                    sources=["lnp_domino"], external_id=g.get("gameid") or None,
+                ))
+        if out:
+            print(f"  📋 [{self.team.key}] LNP regular: {len(out)} gare casa (Domino)")
+        return out
+
+    def _fetch_regular_team_page(self) -> list[Match]:
+        """Fallback: parser calendario pagina squadra LNP (logica v8.9)."""
+        slug = self.comp.team_slug or self._guess_team_slug()
+        source = CATEGORY_TO_SOURCE_SLUG.get(self.comp.category, "serie-b")
+        html = http_get_text(f"{LNP_BASE}/{source}/{slug}")
+        if not html:
             return []
-        qf_games = self._fetch_playoff_bracket()
-        advance_games = self._fetch_next_rounds_from_advances()
-        return self._filter_closed_series(qf_games + advance_games)
+        aliases = [self.team.display_name] + self.team.aliases
+        out = []
+        for row in _parse_lnp_calendar_rows(html):
+            if not team_name_matches(row["home"], aliases):
+                continue
+            if not (f"{self.season.season[:4]}-07-01" <= row["date"] <= f"{self._infer_year()}-06-30"):
+                continue
+            out.append(Match(
+                id=f"{self.team.key}_{self.comp.id}_{row['date']}",
+                team_key=self.team.key, competition_id=self.comp.id,
+                phase="regular", date=row["date"], time=row["time"],
+                home=row["home"], away=row["away"], sh=row["sh"], sa=row["sa"],
+                sources=["lnp_team_page"],
+            ))
+        if out:
+            print(f"  📋 [{self.team.key}] LNP regular: {len(out)} gare casa (pagina squadra)")
+        return out
+
+    def fetch_standing(self) -> Standing | None:
+        aliases = [self.team.display_name] + self.team.aliases
+        for rnd in (34, 20, 14, 1):
+            data = self._domino("standings", rnd)
+            if not isinstance(data, dict):
+                continue
+            for entry in data.values():
+                if not isinstance(entry, dict):
+                    continue
+                if team_name_matches(entry.get("teamname", ""), aliases):
+                    try:
+                        return Standing(pos=int(entry["position"]), pts=int(entry["points"]),
+                                        w=int(entry["win"]), l=int(entry["loss"]))
+                    except (KeyError, TypeError, ValueError):
+                        return None
+        return None
 
     def fetch_scores(self, matches: list[Match]) -> list[Match]:
         """
@@ -766,6 +877,8 @@ class LNPFetcher:
     # HELPERS
     # ==================================================================
     def _guess_team_slug(self) -> str:
+        if self.comp.team_slug:
+            return self.comp.team_slug
         candidate = max(
             self.team.aliases or [self.team.display_name],
             key=len,
@@ -785,6 +898,31 @@ class LNPFetcher:
         start_short = parts[0][-2:] if len(parts[0]) >= 2 else parts[0]
         end_short = parts[1] if len(parts) > 1 else parts[0][-2:]
         return f"{start_short}{end_short}"
+
+
+def _parse_lnp_calendar_rows(html: str) -> list[dict]:
+    """Righe calendario pagina squadra LNP: td data/ora, casa, ospite, score."""
+    td_list = re.findall(r"<td[^>]*>(.*?)</td>", html, re.DOTALL | re.IGNORECASE)
+    td_list = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", td)).strip() for td in td_list]
+    results, i = [], 0
+    while i < len(td_list) - 3:
+        m = re.match(r"(\d{2}/\d{2}/\d{4})\s+(\d{2}:\d{2})", td_list[i])
+        if not m:
+            i += 1
+            continue
+        home_raw, away_raw = td_list[i + 1].strip(), td_list[i + 2].strip()
+        if len(home_raw) < 3 or len(away_raw) < 3:
+            i += 1
+            continue
+        rm = re.match(r"(\d+)\s*[-–]\s*(\d+)", td_list[i + 3].strip())
+        sh = sa = None
+        if rm and not (int(rm.group(1)) == 0 and int(rm.group(2)) == 0):
+            sh, sa = int(rm.group(1)), int(rm.group(2))
+        dd, mm, yyyy = m.group(1).split("/")
+        results.append({"date": f"{yyyy}-{mm}-{dd}", "time": m.group(2),
+                        "home": home_raw, "away": away_raw, "sh": sh, "sa": sa})
+        i += 5
+    return results
 
 
 # ============================================================================
