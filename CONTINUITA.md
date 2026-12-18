@@ -44,6 +44,8 @@ Da rispettare SEMPRE:
 
 ## 3. Stato corrente (18/12/2026)
 
+> **v9.2 (18/12/2026): residui chiusi.** Loghi ufficiali BC Roma/Maxima in `assets/bc-roma.svg`/`maxima-roma.svg` (storage LBA `lba-media`, logo_key team 1761/1762, PNG 280px normalizzato h=200 e incorporato in SVG: contents API non trasporta binari) con fallback iniziali `crestImg()`; `tabellinoUrl()` limitato a competizioni LNP (`b_naz`/`a2` + external_id `ita[23]_`); cache SW v5: chiave dati stabile senza query, niente notifica `DATA_UPDATED`/loop refresh, loghi precache; tab Playoff guidata dai dati (date solo da gare post-season in `data-v9.json`, altrimenti stato vuoto «date da definire», niente date 2025-26); fonti stale 2025-26 sostituite con pagine LNP/LBA correnti.
+>
 > **Fase 4 + 6 + 6b + 7 completate 18/12/2026 (v9.1).** v9 unico sistema stateful su `data-v9.json`; workflow senza legacy/cleanup/`continue-on-error`; validazione anti-corruzione prima del salvataggio. Fetcher live verificati: LNP regular+classifica via API Domino (`lnpstat.domino.it`, league `ita3_b`), LBA via `legabasket.it/api/teams/get-team-schedules` (BC Roma 1761, Maxima 1762), EuroCup via `api-live.euroleague.net` (BCR Gruppo D, MRO Gruppo B), coppe via `coppe.py` (Final Eight Torino 18-21/02/2027 id competizione LBA 606, gare non ancora pubblicate; Coppa LNP Final Four 12-14/03/2027, pagina evento non ancora pubblicata). Standings per competizione in `standings_by_competition`. Test offline in `tests/test_backend.py`. Le sezioni sotto restano come storia/architettura; dove contraddicono questo blocco, prevale questo blocco.
 
 ### Stato precedente (05/08/2026)
