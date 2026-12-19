@@ -113,6 +113,7 @@ basket-roma/
 | 7 | ✅ 18/12/2026 | Fetcher coppe: Final Eight Torino 18-21/02/2027 + Coppa LNP Final Four 12-14/03/2027 (gare quando pubblicate) |
 | 7.1 | ✅ 18/12/2026 | v9.2: loghi BC/Maxima, tabellino solo LNP, cache SW v5, tab Playoff guidata dai dati |
 | 7.2 | ✅ 18/12/2026 | v9.3: schede COPPE (Final Eight LBA + Coppa LNP) ed EUROCUP extra-campionato, cache SW v6 |
+| 7.3 | ✅ 19/12/2026 | v9.3.1: contrasto chip classifica BC/Maxima (sfondi team scuri, AA), cache SW v7 |
 | 8 | 2027-28 | Fetcher NBA Europe (se slot confermato per Roma) |
 
 ---
