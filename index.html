@@ -166,7 +166,7 @@ header{
 }
 .tab:active{transform:translate(2px,2px);box-shadow:none}
 .tab.on.ta{background:var(--black);color:var(--yellow);box-shadow:3px 3px 0 var(--red)}
-.tab.on.tv{background:var(--red);color:var(--yellow);box-shadow:3px 3px 0 var(--black)}
+.tab.on.tv{background:var(--red);color:#fff;box-shadow:3px 3px 0 var(--black)}
 .tab.on.tl{background:var(--blue);color:var(--yellow);box-shadow:3px 3px 0 var(--black)}
 .tab.on.tp{background:var(--yellow);color:var(--black);box-shadow:3px 3px 0 var(--red)}
 .tab.on.tcup{background:var(--black);color:var(--yellow);box-shadow:3px 3px 0 var(--yellow)}
@@ -206,7 +206,7 @@ header{
   background:var(--yellow);color:var(--black);
   padding:1px 5px;border:1.5px solid var(--black);
 }
-.schip-meta{font-size:10px;font-weight:700;opacity:.9}
+.schip-meta{font-size:10px;font-weight:700}
 .schip-crest{background:#fff;padding:2px 4px;border:1.5px solid var(--black);display:flex}
 .schip-crest img{height:18px;display:block}
 
@@ -386,6 +386,8 @@ header{
 }
 .sb-bottom.tv{background:var(--red)}
 .sb-bottom.tl{background:var(--blue)}
+.sb-bottom.tbr{background:#8B0000}
+.sb-bottom.tmx{background:#1A1A2E}
 
 /* STATS RECAP */
 .stats-row{
@@ -521,13 +523,13 @@ header{
 .sb-row.tbr,.gc-head.cbr,.gc-wl.tbr{border-color:#8B0000}
 .sb-badge.tbr,.gc-badge.cbr{background:#8B0000;color:#fff}
 .stn.sbr{color:#8B0000}
-.schip.sbr{border-left:4px solid #8B0000}
+.schip.sbr{background:#8B0000;color:#fff;border-left:4px solid var(--yellow)}
 /* Maxima Roma */
 .tab.tmx,.sb-topbar.tmx,.gc-top.cmx{background:#1A1A2E;color:#E8C84B}
 .sb-row.tmx,.gc-head.cmx,.gc-wl.tmx{border-color:#1A1A2E}
 .sb-badge.tmx,.gc-badge.cmx{background:#1A1A2E;color:#E8C84B}
 .stn.smx{color:#1A1A2E}
-.schip.smx{border-left:4px solid #1A1A2E}
+.schip.smx{background:#1A1A2E;color:#E8C84B;border-left:4px solid #E8C84B}
 .gc-score-meta{
   flex-basis:100%;
   display:flex;flex-wrap:wrap;align-items:center;gap:6px;

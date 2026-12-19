@@ -42,8 +42,10 @@ Da rispettare SEMPRE:
 
 ---
 
-## 3. Stato corrente (18/12/2026)
+## 3. Stato corrente (19/12/2026)
 
+> **v9.3.1 (19/12/2026): contrasto chip classifica.** Fix segnalazione screenshot: `.schip.sbr`/`.smx` avevano solo bordo sinistro e testo bianco su crema (1.08:1); ora sfondi team scuri BC `#8B0000`/bianco (10.01:1) e Maxima `#1A1A2E`/oro `#E8C84B` (10.39:1), meta senza opacity (Virtus bianco/rosso 4.62:1), sfondi `.sb-bottom` BC/Maxima, tab Virtus selezionata bianca su rosso. Cache SW v7.
+>
 > **v9.3 (18/12/2026): schede extra-campionato.** Tab COPPE (sezioni Coppa Italia LBA Final Eight Torino 18-21/02/2027 per BC Roma/Maxima + Coppa Italia LNP Final Four 12-14/03/2027 per Virtus/LUISS: stato qualificazione da classifica campionato, note/date da config, gare da `matches` per `competition_id` appena i fetcher le pubblicano, stato vuoto pulito a 0 gare) e tab EUROCUP dedicata (BC Roma Gruppo D, Maxima Gruppo B: classifica gruppo da `standings_by_competition`, gare casa con score/parziali, link classifica ufficiale). Frontend persiste `standings_by_competition`, config competizioni e `lba_season_info` in localStorage (`brc_sbc`/`brc_cc`/`brc_si`). Cache SW v6. Workflow actions checkout/setup-python v7 (warning Node 20 eliminato, run #2284 Success). Controlli pianificati: Final Eight ogni 2 giorni dall'11/01/2027, Coppa LNP settimanale dal 15/01/2027, postseason settimanale dal 01/03/2027.
 
 > **v9.2 (18/12/2026): residui chiusi.** Loghi ufficiali BC Roma/Maxima in `assets/bc-roma.svg`/`maxima-roma.svg` (storage LBA `lba-media`, logo_key team 1761/1762, PNG 280px normalizzato h=200 e incorporato in SVG: contents API non trasporta binari) con fallback iniziali `crestImg()`; `tabellinoUrl()` limitato a competizioni LNP (`b_naz`/`a2` + external_id `ita[23]_`); cache SW v5: chiave dati stabile senza query, niente notifica `DATA_UPDATED`/loop refresh, loghi precache; tab Playoff guidata dai dati (date solo da gare post-season in `data-v9.json`, altrimenti stato vuoto «date da definire», niente date 2025-26); fonti stale 2025-26 sostituite con pagine LNP/LBA correnti.

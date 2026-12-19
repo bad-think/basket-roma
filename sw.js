@@ -3,7 +3,7 @@
 // v2 — Strategia differenziata per asset statici e dati
 // ============================================================
 
-const CACHE_VERSION = 'basket-roma-v6';
+const CACHE_VERSION = 'basket-roma-v7';
 const STATIC_CACHE  = `${CACHE_VERSION}-static`;
 const DATA_CACHE    = `${CACHE_VERSION}-data`;
 
