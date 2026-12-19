@@ -1,6 +1,6 @@
 {
   "$schema_version": "9.0",
-  "last_updated": "2026-12-19T20:38:26.160499",
+  "last_updated": "2026-12-19T21:46:50.503685",
   "season": "2026-27",
   "config": {
     "season": "2026-27",
@@ -2052,10 +2052,10 @@
       "l": 10
     },
     "bc_roma_spqr": {
-      "pos": 13,
+      "pos": 14,
       "pts": 6,
       "w": 3,
-      "l": 8
+      "l": 9
     },
     "maxima_roma": {
       "pos": 5,
@@ -2083,10 +2083,10 @@
     },
     "bc_roma_spqr": {
       "lba_2627": {
-        "pos": 13,
+        "pos": 14,
         "pts": 6,
         "w": 3,
-        "l": 8
+        "l": 9
       },
       "eurocup_2627": {
         "pos": 6,
