@@ -1,6 +1,6 @@
 {
   "$schema_version": "9.0",
-  "last_updated": "2026-12-20T08:51:57.807424",
+  "last_updated": "2026-12-20T19:54:13.413304",
   "season": "2026-27",
   "config": {
     "season": "2026-27",
@@ -1288,8 +1288,8 @@
       "time": "12:00",
       "home": "Maxima Roma",
       "away": "Pallacanestro Trieste",
-      "sh": null,
-      "sa": null,
+      "sh": 107,
+      "sa": 103,
       "round": 12,
       "sources": [
         "lba_api"
@@ -2041,8 +2041,8 @@
   "standings": {
     "virtus": {
       "pos": 1,
-      "pts": 22,
-      "w": 11,
+      "pts": 24,
+      "w": 12,
       "l": 3
     },
     "luiss": {
@@ -2059,8 +2059,8 @@
     },
     "maxima_roma": {
       "pos": 5,
-      "pts": 14,
-      "w": 7,
+      "pts": 16,
+      "w": 8,
       "l": 4
     }
   },
@@ -2068,8 +2068,8 @@
     "virtus": {
       "b_naz_2627": {
         "pos": 1,
-        "pts": 22,
-        "w": 11,
+        "pts": 24,
+        "w": 12,
         "l": 3
       }
     },
@@ -2098,8 +2098,8 @@
     "maxima_roma": {
       "lba_2627": {
         "pos": 5,
-        "pts": 14,
-        "w": 7,
+        "pts": 16,
+        "w": 8,
         "l": 4
       },
       "eurocup_2627": {
