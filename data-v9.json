@@ -1,6 +1,6 @@
 {
   "$schema_version": "9.0",
-  "last_updated": "2026-12-21T23:27:40.369109",
+  "last_updated": "2026-12-21T23:51:41.639406",
   "season": "2026-27",
   "config": {
     "season": "2026-27",
@@ -1305,8 +1305,8 @@
       "time": "20:00",
       "home": "Luiss Roma",
       "away": "Fabo Herons Montecatini",
-      "sh": null,
-      "sa": null,
+      "sh": 63,
+      "sa": 73,
       "round": 15,
       "sources": [
         "lnp_domino"
@@ -2049,7 +2049,7 @@
       "pos": 17,
       "pts": 8,
       "w": 4,
-      "l": 10
+      "l": 11
     },
     "bc_roma_spqr": {
       "pos": 13,
@@ -2078,7 +2078,7 @@
         "pos": 17,
         "pts": 8,
         "w": 4,
-        "l": 10
+        "l": 11
       }
     },
     "bc_roma_spqr": {
