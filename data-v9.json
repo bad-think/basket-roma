@@ -1,6 +1,6 @@
 {
   "$schema_version": "9.0",
-  "last_updated": "2026-12-26T09:14:58.940002",
+  "last_updated": "2026-12-26T20:00:16.629227",
   "season": "2026-27",
   "config": {
     "season": "2026-27",
@@ -1505,23 +1505,6 @@
         "eurocup_api"
       ],
       "external_id": "U2026_215"
-    },
-    {
-      "id": "l10",
-      "team_key": "luiss",
-      "competition_id": "b_naz_2627",
-      "phase": "regular",
-      "date": "2027-01-16",
-      "time": "18:30",
-      "home": "Luiss Roma",
-      "away": "Consorzio Leonardo Dany Quarrata",
-      "sh": null,
-      "sa": null,
-      "round": 19,
-      "sources": [
-        "lnp_domino"
-      ],
-      "external_id": "ita3_b_568"
     },
     {
       "id": "maxima_roma_lba_2027-01-17_dolomiti_ene",
