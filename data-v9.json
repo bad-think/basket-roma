@@ -1,6 +1,6 @@
 {
   "$schema_version": "9.0",
-  "last_updated": "2026-12-27T09:38:52.191954",
+  "last_updated": "2026-12-27T20:30:44.007331",
   "season": "2026-27",
   "config": {
     "season": "2026-27",
@@ -1357,8 +1357,8 @@
       "time": "12:00",
       "home": "BC Roma SPQR",
       "away": "Acqua S.Bernardo Cantù",
-      "sh": null,
-      "sa": null,
+      "sh": 94,
+      "sa": 89,
       "round": 13,
       "game_num": 13,
       "sources": [
@@ -2072,15 +2072,15 @@
     },
     "bc_roma_spqr": {
       "pos": 13,
-      "pts": 6,
-      "w": 3,
+      "pts": 8,
+      "w": 4,
       "l": 9
     },
     "maxima_roma": {
-      "pos": 5,
+      "pos": 6,
       "pts": 16,
       "w": 8,
-      "l": 4
+      "l": 5
     }
   },
   "standings_by_competition": {
@@ -2103,8 +2103,8 @@
     "bc_roma_spqr": {
       "lba_2627": {
         "pos": 13,
-        "pts": 6,
-        "w": 3,
+        "pts": 8,
+        "w": 4,
         "l": 9
       },
       "eurocup_2627": {
@@ -2116,10 +2116,10 @@
     },
     "maxima_roma": {
       "lba_2627": {
-        "pos": 5,
+        "pos": 6,
         "pts": 16,
         "w": 8,
-        "l": 4
+        "l": 5
       },
       "eurocup_2627": {
         "pos": 4,
