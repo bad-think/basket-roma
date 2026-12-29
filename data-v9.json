@@ -1,6 +1,6 @@
 {
   "$schema_version": "9.0",
-  "last_updated": "2026-12-29T10:14:58.692933",
+  "last_updated": "2026-12-29T22:06:28.004446",
   "season": "2026-27",
   "config": {
     "season": "2026-27",
@@ -1376,13 +1376,31 @@
       "time": "20:30",
       "home": "Maxima Roma",
       "away": "Siauliai Basketball",
-      "sh": null,
-      "sa": null,
+      "sh": 124,
+      "sa": 87,
       "round": 12,
       "sources": [
         "eurocup_api"
       ],
-      "external_id": "U2026_182"
+      "external_id": "U2026_182",
+      "periods": [
+        [
+          35,
+          19
+        ],
+        [
+          34,
+          20
+        ],
+        [
+          23,
+          24
+        ],
+        [
+          32,
+          24
+        ]
+      ]
     },
     {
       "id": "v08",
@@ -2123,8 +2141,8 @@
       },
       "eurocup_2627": {
         "pos": 4,
-        "pts": 10,
-        "w": 5,
+        "pts": 12,
+        "w": 6,
         "l": 6
       }
     }
