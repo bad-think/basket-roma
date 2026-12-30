@@ -1,6 +1,6 @@
 {
   "$schema_version": "9.0",
-  "last_updated": "2026-12-30T10:05:37.132081",
+  "last_updated": "2026-12-30T21:57:13.496437",
   "season": "2026-27",
   "config": {
     "season": "2026-27",
@@ -1411,8 +1411,8 @@
       "time": "20:30",
       "home": "Virtus Roma GVM",
       "away": "Luiss Roma",
-      "sh": null,
-      "sa": null,
+      "sh": 80,
+      "sa": 65,
       "round": 16,
       "sources": [
         "lnp_domino"
@@ -2078,15 +2078,15 @@
   "standings": {
     "virtus": {
       "pos": 1,
-      "pts": 24,
-      "w": 12,
+      "pts": 26,
+      "w": 13,
       "l": 3
     },
     "luiss": {
       "pos": 17,
       "pts": 8,
       "w": 4,
-      "l": 11
+      "l": 12
     },
     "bc_roma_spqr": {
       "pos": 13,
@@ -2105,8 +2105,8 @@
     "virtus": {
       "b_naz_2627": {
         "pos": 1,
-        "pts": 24,
-        "w": 12,
+        "pts": 26,
+        "w": 13,
         "l": 3
       }
     },
@@ -2115,7 +2115,7 @@
         "pos": 17,
         "pts": 8,
         "w": 4,
-        "l": 11
+        "l": 12
       }
     },
     "bc_roma_spqr": {
@@ -2127,8 +2127,8 @@
       },
       "eurocup_2627": {
         "pos": 5,
-        "pts": 10,
-        "w": 5,
+        "pts": 12,
+        "w": 6,
         "l": 6
       }
     },
